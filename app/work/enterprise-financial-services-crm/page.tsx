@@ -165,8 +165,11 @@ export default function Page() {
       outcomes={[
         {
           headline: "$1.5M+ in annual ROI",
+          // November 24, 2026 (Shawn's copy): the figure now says how it was
+          // counted. 8.5 minutes a day across 1,300 users is about 46,000
+          // hours a year, so $1.5M needs only about $33 an hour loaded cost.
           description:
-            "The annual return tracked for the CRM transformation. The mechanism is the rest of this page: cleaner scanability, quicker decisions, and faster task completion for the reps who run the terminal all day.",
+            "Measured from the screens users stopped going back and forth between, and how the flows differed by worker type: about 8.5 minutes a day, for 1,300 people, across a working year. The mechanism is the rest of this page: cleaner scanability, quicker decisions, and faster task completion for the reps who run the terminal all day.",
         },
         {
           headline: "In-person research with three salesperson types",
