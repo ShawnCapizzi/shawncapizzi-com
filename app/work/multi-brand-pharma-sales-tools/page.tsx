@@ -354,17 +354,17 @@ export default function Page() {
         {
           slug: "pharma-design-systems",
           eyebrow: "Multi-Brand · 3x Design Systems · Governance",
-          title: "Building digital governance across 70+ therapeutic brands",
+          title: "Bringing 70+ pharma brands under one governance model",
           description:
-            "$3.5M+ in digital transformation. Industry-first mobile wallet integration for patient medication information.",
+            "$3.5M+ in digital transformation. Three enterprise design systems supporting HCP, DTC, and patient experiences.",
           image: "/images/hero/consumer-care-hub-hero-balanced.gif",
         },
         {
           slug: "enterprise-financial-services-crm",
           eyebrow: "Bloomberg · Terminal Environment",
-          title: "Redesigning CRM workflows inside a terminal-driven enterprise environment",
+          title: "Redesigning Bloomberg CRM workflows to deliver $1.5M+ in annual ROI",
           description:
-            "Contextual inquiry with three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction.",
+            "Improving a terminal-based enterprise CRM through contextual inquiry, information architecture, and workflow optimization.",
           image:
             "/images/case-studies/03-enterprise-financial-services-crm/01-hero-final-person-view-terminal.png",
         },

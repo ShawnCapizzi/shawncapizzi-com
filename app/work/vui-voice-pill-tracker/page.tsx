@@ -193,18 +193,18 @@ export default function Page() {
         {
           slug: "ai-native-product-design-lab",
           eyebrow: "Solo · AI Native Design Lab",
-          title: "Building an AI-native product design lab",
+          title: "AI-native product design: From idea to working software",
           description:
-            "Production software shipped solo, working prototypes, a Figma plugin, and an AI advisory practice grounded in hands-on building.",
+            "Live products, working prototypes, and a published Figma plugin, built with AI-assisted development.",
           image:
             "/videos/aipatientsupport-walkthrough-poster.jpg",
         },
         {
           slug: "pharma-design-systems",
           eyebrow: "Multi-Brand · 3x Design Systems · Governance",
-          title: "Building digital governance across 70+ therapeutic brands",
+          title: "Bringing 70+ pharma brands under one governance model",
           description:
-            "$3.5M+ in digital transformation. Industry-first mobile wallet integration for patient medication information.",
+            "$3.5M+ in digital transformation. Three enterprise design systems supporting HCP, DTC, and patient experiences.",
           image: "/images/hero/consumer-care-hub-hero-balanced.gif",
         },
       ]}

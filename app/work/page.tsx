@@ -18,15 +18,15 @@ const CASE_STUDIES = [
     eyebrow: "Multi-Brand · 3x Design Systems · Governance",
     title: "Bringing 70+ pharma brands under one governance model",
     description:
-      "$3.5M+ in digital transformation. Three enterprise design systems. Industry-first mobile wallet integration for patient medication information.",
+      "$3.5M+ in digital transformation. Three enterprise design systems supporting HCP, DTC, and patient experiences.",
     image: "/images/hero/consumer-care-hub-hero-balanced.gif",
   },
   {
     slug: "enterprise-financial-services-crm",
     eyebrow: "Bloomberg · Financial services · Enterprise CRM",
-    title: "Redesigning a terminal-based CRM to return $1.5M+ annually",
+    title: "Redesigning Bloomberg CRM workflows to deliver $1.5M+ in annual ROI",
     description:
-      "$1.5M+ in annual ROI. Contextual inquiry across three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction across the rep experience.",
+      "Improving a terminal-based enterprise CRM through contextual inquiry, information architecture, and workflow optimization.",
     image:
       "/images/case-studies/03-enterprise-financial-services-crm/01-hero-final-person-view-terminal.png",
   },
@@ -34,9 +34,9 @@ const CASE_STUDIES = [
     slug: "courtvisual",
     eyebrow: "Independent product · Multi-sport PWA · AI-native build · 2026",
     title:
-      "A multi-sport product that scores every game by what's worth watching",
+      "CourtVisual: Helping sports fans decide which game is worth watching",
     description:
-      "Designed, built, and shipped solo. Six leagues, a 151-team catalog, a four-factor excitement engine, and an AI-assisted data pipeline. Live at courtvisual.com.",
+      "A live, personalized sports discovery product designed, built, and launched independently using AI-assisted development.",
     image: "/images/case-studies/07-courtvisual/02-game-card-score-ring.png",
   },
   {
@@ -52,18 +52,18 @@ const CASE_STUDIES = [
   {
     slug: "multi-brand-pharma-sales-tools",
     eyebrow: "Multi-Brand Design System · Veeva + Salesforce",
-    title: "12 fragmented sales tools updated to one optimized new design system",
+    title: "From 12 fragmented pharma sales tools to one scalable design system",
     description:
-      "12 sales tools consolidated into 33 reusable components. Adoption from 65% to 92%. 40% reduction in search time during HCP conversations.",
+      "Adoption from 65% to 92%. 33 reusable components. A 40% reduction in search time during HCP conversations.",
     image:
       "/images/case-studies/02-multi-brand-pharma-sales-tools/01-hero-lead-brand-wireframe-to-product.png",
   },
   {
     slug: "ai-native-product-design-lab",
     eyebrow: "Independent product work · AI-native product design",
-    title: "Together, let's use AI to get from idea to insight, then to market faster",
+    title: "AI-native product design: From idea to working software",
     description:
-      "Working products and prototypes that let me test assumptions and make blue sky, emerging ideas something teams can see. The learning feeds straight back into my client work.",
+      "Live products, working prototypes, and a published Figma plugin, built with AI-assisted development.",
     image:
       "/videos/aipatientsupport-walkthrough-poster.jpg",
   },

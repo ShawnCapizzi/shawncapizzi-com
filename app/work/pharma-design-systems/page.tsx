@@ -340,18 +340,18 @@ export default function Page() {
           slug: "multi-brand-pharma-sales-tools",
           eyebrow: "Multi-Brand Design System · Veeva + Salesforce",
           title:
-            "A modular sales design system that supports a multi-brand product portfolio",
+            "From 12 fragmented pharma sales tools to one scalable design system",
           description:
-            "12 sales tools consolidated into 33 reusable components. Adoption from 65% to 92%.",
+            "Adoption from 65% to 92%. 33 reusable components. A 40% reduction in search time during HCP conversations.",
           image:
             "/images/case-studies/02-multi-brand-pharma-sales-tools/01-hero-lead-brand-wireframe-to-product.png",
         },
         {
           slug: "ai-native-product-design-lab",
           eyebrow: "Solo · AI Native Design Lab",
-          title: "Building an AI-native product design lab",
+          title: "AI-native product design: From idea to working software",
           description:
-            "A working AI-native product design practice. UXR tools, prototype agents, healthcare-first applications.",
+            "Live products, working prototypes, and a published Figma plugin, built with AI-assisted development.",
           image:
             "/videos/aipatientsupport-walkthrough-poster.jpg",
         },

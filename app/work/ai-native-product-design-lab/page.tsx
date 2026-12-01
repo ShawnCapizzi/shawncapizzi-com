@@ -369,17 +369,17 @@ export default function Page() {
         {
           slug: "courtvisual",
           eyebrow: "Solo build · Live product · courtvisual.com",
-          title: "A multi-sport product that scores every game by what's worth watching",
+          title: "CourtVisual: Helping sports fans decide which game is worth watching",
           description:
-            "Designed, built, and shipped solo. Six leagues, a 151-team catalog, a four-factor excitement engine, and live data feeds.",
+            "A live, personalized sports discovery product designed, built, and launched independently using AI-assisted development.",
           image: "/images/case-studies/07-courtvisual/02-game-card-score-ring.png",
         },
         {
           slug: "pharma-design-systems",
           eyebrow: "Enterprise pharma · Governance · 70+ brands",
-          title: "Building digital governance across 70+ therapeutic brands",
+          title: "Bringing 70+ pharma brands under one governance model",
           description:
-            "$3.5M+ in digital transformation. Industry-first mobile wallet integration for patient medication information.",
+            "$3.5M+ in digital transformation. Three enterprise design systems supporting HCP, DTC, and patient experiences.",
           image: "/images/hero/consumer-care-hub-hero-balanced.gif",
         },
       ]}
