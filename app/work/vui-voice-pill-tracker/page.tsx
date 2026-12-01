@@ -170,7 +170,7 @@ export default function Page() {
         {
           headline: "A working VUI prototype, in 2018",
           description:
-            "Concept, dialog tree, intents and utterances, prototype, and live user testing, completed before voice design was a discipline anyone was hiring for. Built to learn the medium, not to ship a product.",
+            "Concept, dialog tree, intents and utterances, prototype, and live user testing.",
         },
         {
           headline: "Conversational-design fluency that carries forward",
@@ -178,12 +178,7 @@ export default function Page() {
             "The same principles (user request / system response, repair patterns, always reminding the user what\u2019s possible) now underpin every AI agent, chatbot, and conversational interface engagement I work on. Voice was the strictest teacher.",
         },
         {
-          headline: "Hands-on at the frontier of an emerging modality",
-          description:
-            "Alexa Skills hit their first major adoption inflection in 2017\u20132018. Designing in that window meant working through ambiguity: no patterns, no playbooks, no precedent.",
-        },
-        {
-          headline: "Healthcare-specific voice design, before it was a category",
+          headline: "Healthcare-specific voice design",
           description:
             "Medication adherence was an obvious unmet need; whether voice could meaningfully serve it was not. The exploration mapped both the promise and the limits of voice for healthcare, lessons that remain directly relevant to AI-driven patient support today.",
         },

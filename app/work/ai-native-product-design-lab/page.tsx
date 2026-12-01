@@ -15,7 +15,7 @@ const META = {
     url: "/images/og/ai-native-product-design-lab.jpg",
     width: 1200,
     height: 630,
-    alt: "How I use AI to get from idea to in-market software faster, a case study by Shawn Capizzi",
+    alt: "AI-native product design: From idea to working software, a case study by Shawn Capizzi",
   },
 };
 

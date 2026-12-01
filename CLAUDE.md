@@ -720,10 +720,13 @@ The design system §8 anti-patterns are enforced. Most-violated to watch for:
   Patient Support's walkthrough in its browser frame (moved out of that
   product's section so it plays once), and the Lab's card image on /work
   and in every Related card is the same walkthrough poster; the Custom
-  GPTs no longer represent the Lab anywhere. The Lab's share image keeps
-  its words and swaps the GPT phones for that poster. CourtVisual's
+  GPTs no longer represent the Lab anywhere. The Lab's share image shows
+  that poster and the page title, "AI-native product design: From idea to
+  working software" (Instrument Sans 40px, weight 530, -0.025em, 1.08,
+  matched to the original headline's pixels). CourtVisual's
   insight stands alone (its game card is in the hero), and four repeats
-  were cut there. The sales tools results lead with adoption, 65% to 92%.
+  were cut there. VUI's results drop their three "how early this was"
+  lines (the brief's instruction). The sales tools results lead with adoption, 65% to 92%.
   Bloomberg's method is "contextual inquiry" everywhere it appears.
 
 ## Working principles
