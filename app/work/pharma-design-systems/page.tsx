@@ -39,11 +39,17 @@ export default function Page() {
       challenge={[
         "More than 70 brands had evolved with separate information architectures, design patterns, and regulatory workflows. The organization needed a scalable approach to digital governance that improved consistency and delivery efficiency while preserving each brand\u2019s therapeutic and creative requirements.",
       ]}
+      // The Pfizer metric uses Bloomberg's metric treatment (Shawn's brief,
+      // November 30, 2026). The figure is Shawn's estimate from delivery
+      // experience, not a measured or audited result: the tilde stays, and
+      // it is never restated as savings or ROI.
       insight={{
-        variant: "statement",
-        eyebrow: "The defining decision",
-        statement:
-          "Standardize the foundation. Preserve what makes each brand distinct.",
+        variant: "metric",
+        metric: "~50%",
+        metricSpoken: "About 50%",
+        label: "Reduction in UI and creative production time",
+        context:
+          "Preapproved design-system components, content patterns, and HVA-driven user flows helped teams move from wireframes to final creative with substantially less rework.",
       }}
       contribution={
         <>
@@ -117,7 +123,7 @@ export default function Page() {
               tag: "CONTEXT",
               title: "70+ brands, governed by 3 design systems",
               body:
-                "A multi-billion dollar therapeutic portfolio. 70+ product brands, each with branded HCP sites, branded patient sites, and unbranded therapy education resources.",
+                "By working within preapproved design-system components, content structures, and interaction patterns, teams could move from wireframes to final creative with fewer revisions. The shared foundation accelerated execution while preserving the flexibility required by individual brands.",
               image:
                 "/images/case-studies/01-pharma-design-systems/carousel-01-pfizer-brand-index.png",
               imageAlt:
@@ -271,15 +277,11 @@ export default function Page() {
         />
       }
       personal={{
-        statement: "Good governance starts with trust, not rules.",
+        statement:
+          "Knowing the system meant knowing how to make the most of it.",
         body: [
-          "One of the most rewarding parts of this work was helping creative, technical, brand, and regulatory teams find common ground. I approached governance as an opportunity to share knowledge, address concerns, and give people the confidence to work within a common system.",
-          <>
-            I wanted teams to understand{" "}
-            <span className="font-semibold text-text-primary">why</span> a
-            pattern existed, not simply be told to follow it. The goal was a
-            system people could work with, not one they had to work around.
-          </>,
+          "I understood the architecture, engineering capabilities, and engagement strategies behind the design system, not just its visual components. That allowed me to work directly with copywriters and creative teams to shape content, page structure, and HVA-driven user flows within a preapproved framework.",
+          "Wireframes were already close to final creative because the content strategy, interaction patterns, and components had been considered together. That helped teams move faster, reduce rework, and focus more of their energy on the experience itself.",
         ],
         aside: (
           <figure>

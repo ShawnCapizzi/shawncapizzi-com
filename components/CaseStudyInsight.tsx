@@ -30,7 +30,14 @@ type Common = {
 
 export type CaseStudyInsightProps =
   | (Common & { variant: "statement"; statement: ReactNode })
-  | (Common & { variant: "metric"; metric: string; label: string })
+  | (Common & {
+      variant: "metric";
+      metric: string;
+      label: string;
+      /** How a screen reader should say the metric when its symbols would
+       *  read badly aloud: "~50%" is spoken as "About 50%". */
+      metricSpoken?: string;
+    })
   | (Common & {
       variant: "visual";
       statement: ReactNode;
@@ -44,7 +51,14 @@ export function CaseStudyInsight(props: CaseStudyInsightProps) {
   const heading =
     props.variant === "metric" ? (
       <h2 id={id} className="thesis-line">
-        <span className="insight-metric">{props.metric}</span>{" "}
+        {props.metricSpoken ? (
+          <span className="insight-metric">
+            <span aria-hidden="true">{props.metric}</span>
+            <span className="sr-only">{props.metricSpoken}</span>
+          </span>
+        ) : (
+          <span className="insight-metric">{props.metric}</span>
+        )}{" "}
         <span className="insight-metric-label">{props.label}</span>
       </h2>
     ) : (

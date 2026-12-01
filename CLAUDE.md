@@ -728,6 +728,18 @@ The design system §8 anti-patterns are enforced. Most-violated to watch for:
   were cut there. VUI's results drop their three "how early this was"
   lines (the brief's instruction). The sales tools results lead with adoption, 65% to 92%.
   Bloomberg's method is "contextual inquiry" everywhere it appears.
+- Pfizer metric (Shawn's brief, November 30, 2026): the insight is
+  Bloomberg's metric treatment, "~50%" over "Reduction in UI and creative
+  production time", with no eyebrow, like Bloomberg's. It is Shawn's
+  estimate from delivery experience, not a measured result: keep the
+  tilde, state it once on the page, and never turn it into savings or
+  ROI; $3.5M+ stays "transformation investment". Screen readers hear
+  "About 50%" (`metricSpoken` on `CaseStudyInsight`). The note is "Knowing
+  the system meant knowing how to make the most of it.", and the first
+  carousel slide's caption says how the architecture sped delivery.
+  Shawn kept, on purpose: the "wireframes to final creative" point in the
+  metric, the caption, and the note, and the "Accelerated speed-to-market"
+  result. The note says "HVA-driven user flows" (he cleared the term).
 
 ## Working principles
 
