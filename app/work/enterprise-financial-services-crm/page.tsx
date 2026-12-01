@@ -26,8 +26,8 @@ export default function Page() {
     <CaseStudyLayout
       structuredData={caseStudyGraph(META)}
       eyebrow="(Case Study)"
-      title="Redesigning a terminal-based CRM to return $1.5M+ annually"
-      subtitle="A faster, clearer workflow built around the way three distinct salesperson types actually worked."
+      title="Redesigning Bloomberg CRM workflows to deliver $1.5M+ in annual ROI"
+      subtitle="Improving a terminal-based enterprise CRM through contextual inquiry, information architecture, and workflow optimization."
       heroImage={`${ASSET_BASE}/01-hero-final-person-view-terminal.png`}
       heroImageAlt="Final Person View in terminal CRM environment"
       // No YEAR item (Shawn's call, November 23, 2026).
@@ -37,87 +37,79 @@ export default function Page() {
         { label: "METHODOLOGY", value: "Contextual inquiry · workflow optimization" },
       ]}
       challenge={[
-        "A major enterprise financial services platform, the kind whose terminal runs throughout the company, from the most junior operations role to the executive suite, needed to refine its CRM experience for sales teams. Some of the biggest financial decisions made daily are made via content distributed through that terminal. The CRM's ability to sell seats, expand relationships among existing seat-holders, and retain those seat-holders was directly connected to the success of this initiative.",
-        "The existing system was functional but aging. Information was dense. Decisions were slow. Scanability was inconsistent across modules. Three distinct salesperson types, each with different daily workflows and different mental models, were using the same system, but only one of them was really designed for.",
-        "The challenge wasn't replacing the system. It was understanding what the actual users were doing in it, identifying the friction points that cost real time, and proposing changes that could be implemented quickly within a development environment defined by command-line constraints unique to the platform. What looked like a UI problem was a workflow problem: three roles sharing one system, each wading through steps built for someone else.",
+        "Three distinct sales roles relied on the same dense CRM environment, but their workflows and information needs differed. The opportunity was to reduce friction and accelerate decisions without disrupting the terminal platform that supported their daily work.",
       ]}
-      approach={[
+      insight={{
+        variant: "metric",
+        metric: "$1.5M+",
+        label: "annual CRM transformation ROI",
+        context:
+          "Research across three salesperson types identified the workflow changes that mattered most.",
+      }}
+      contribution={
         <>
-          <Link
-            href="/engagements#advisory"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            I led the engagement through architectural inquiry
-          </Link>
-          . I personally scheduled, scripted, and ran in-person interviews with
-          the three salesperson types, bringing stimulus and prototypes into
-          each conversation rather than asking abstract questions about workflow
-          preferences. The inquiry ran across layers: regional and local
-          managers as well as front-line salespeople, mapping which screens
-          each used daily, finding the commonalities across role types, and
-          elevating those shared screens and actions to the front of the
-          dashboard instead of nesting them down paths that added clicks and
-          time. I served as researcher, engagement strategist, and the liaison
-          between the R&amp;D team commissioning the work and the development
-          team that would implement it.
-        </>,
-        "The final presentation went screen by screen, module by module: which screens should be moved, which modules should be recomposed, which interactions should be redesigned to be most efficient across all three salesperson types. The recommendations weren't speculative. They came directly from observed friction in real workflows.",
-        "The CRM facelift and design system refinement that followed enabled cleaner scanability, quicker decisions, and faster task completion across the rep experience. UI refinements were prioritized based on the cost of friction in actual rep workflows, not on aesthetic preference, and every recommendation was ranked by its effect on the high-value actions the CRM exists for: selling seats, expanding relationships among existing seat-holders, and keeping them.",
-        "The technical constraint that shaped everything: this is a command-line-driven terminal system. The entire company runs on it. Every interface decision had to work within those constraints. There was no option to redesign the underlying paradigm. The work was about making the existing system clearer, faster, and more aligned to how three different rep types actually do their jobs.",
-      ]}
-      pullQuote={[
-        "What's distinct about this work is the platform itself. The whole company runs off this terminal, from the most junior role to senior leadership.",
-        "Some of the biggest financial decisions made daily run through it.",
-      ]}
+          <p>
+            <Link
+              href="/engagements#advisory"
+              className="text-link hover:text-link-hover transition-colors"
+            >
+              I led in-person user research and engagement strategy
+            </Link>
+            , using contextual inquiry, card sorting, interview stimuli, and
+            prototype feedback to understand how each salesperson type worked.
+          </p>
+          <p>
+            Research findings informed a prioritized redesign of information
+            architecture, navigation, dashboards, and CRM modules. I translated
+            observed workflow friction into screen-level recommendations that
+            development teams could implement within the existing terminal
+            architecture. Every recommendation was ranked by its effect on the
+            high-value actions the CRM exists for: selling seats, expanding
+            relationships among existing seat-holders, and keeping them.
+          </p>
+        </>
+      }
+      // The field research reel sits beside the personal note (the brief:
+      // "place the personal section alongside the research evidence").
+      personal={{
+        placement: "afterContribution",
+        statement:
+          "The people closest to the work usually know where the friction lives.",
+        body: [
+          "My favorite part of research is sitting with people, watching how they work, and discovering the things that don\u2019t come up in a requirements meeting.",
+          "For Bloomberg, I personally prepared and conducted interviews across three sales roles, bringing card sorts and prototypes into the conversations. I wanted to understand not only what people said they needed, but what their daily behavior revealed.",
+          "Then I connected those observations to design decisions the development team could actually implement.",
+        ],
+        aside: (
+          <RotatingProductShowcase
+            intervalMs={3150}
+            aspectRatio="4 / 3"
+            items={[
+              {
+                src: `${ASSET_BASE}/card-sort-data-model.png`,
+                alt: "Handwritten card-sort cards laying out the rep data model: Position, Contact Name, Last Login, Cell Number, Type, Days, Competing Products, Tags, Asset Classes, Add to My Contacts, Make Inactive",
+                label: "Card sort · rep data model in field research",
+              },
+              {
+                src: `${ASSET_BASE}/field-research-whiteboard-synthesis.png`,
+                alt: "Two team members synthesizing field research notes on a whiteboard with sticky-note clusters",
+                label: "Whiteboard synthesis · cross-stakeholder sessions",
+              },
+              {
+                src: `${ASSET_BASE}/03-miro-research-synthesis-template.png`,
+                alt: "Miro research synthesis template aggregating findings across stakeholders",
+                label: "Miro template · synthesis across stakeholders",
+              },
+            ]}
+          />
+        ),
+      }}
       firstLook={
         <>
-          {/* ─── Showcase 1: Field research process ─── */}
-          <section
-            aria-labelledby="crm-field-research"
-            className="mx-auto max-w-content px-6 pt-6 md:pt-8 pb-(--space-section)"
-          >
-            <div className="mb-8 md:mb-10 max-w-2xl mx-auto text-center">
-              <p className="eyebrow">(The work, in process)</p>
-              <h2
-                id="crm-field-research"
-                className="subhead-editorial mt-3"
-              >
-                Architectural inquiry, in the field
-              </h2>
-              <p className="body-text mt-4 text-text-secondary">
-                In-person research with three salesperson types. Card sorts and
-                stimulus design preceded every interview. Whiteboard synthesis
-                followed every session.
-              </p>
-            </div>
-
-            <RotatingProductShowcase
-              intervalMs={3150}
-              aspectRatio="4 / 3"
-              items={[
-                {
-                  src: `${ASSET_BASE}/card-sort-data-model.png`,
-                  alt: "Handwritten card-sort cards laying out the rep data model: Position, Contact Name, Last Login, Cell Number, Type, Days, Competing Products, Tags, Asset Classes, Add to My Contacts, Make Inactive",
-                  label: "Card sort · rep data model in field research",
-                },
-                {
-                  src: `${ASSET_BASE}/field-research-whiteboard-synthesis.png`,
-                  alt: "Two team members synthesizing field research notes on a whiteboard with sticky-note clusters",
-                  label: "Whiteboard synthesis · cross-stakeholder sessions",
-                },
-                {
-                  src: `${ASSET_BASE}/03-miro-research-synthesis-template.png`,
-                  alt: "Miro research synthesis template aggregating findings across stakeholders",
-                  label: "Miro template · synthesis across stakeholders",
-                },
-              ]}
-            />
-          </section>
-
-          {/* ─── Showcase 2: Spec to terminal ─── */}
+          {/* ─── First look: spec to terminal ─── */}
           <section
             aria-labelledby="crm-wireframes-to-terminal"
-            className="mx-auto max-w-content px-6 pt-(--space-section) pb-16 md:pb-24"
+            className="mx-auto max-w-content px-6 pt-6 md:pt-8 pb-16 md:pb-24"
           >
             <div className="mb-8 md:mb-10 max-w-2xl mx-auto text-center">
               <p className="eyebrow">(From spec to terminal)</p>
@@ -162,24 +154,16 @@ export default function Page() {
           </section>
         </>
       }
-      outcomes={[
+      // The live results, word for word (Shawn's call, November 30,
+      // 2026): every shorter result in the brief maps onto one of these.
+      outcomeList={[
         {
           headline: "$1.5M+ in annual ROI",
           // November 24, 2026 (Shawn's copy): the figure now says how it was
           // counted. 8.5 minutes a day across 1,300 users is about 46,000
           // hours a year, so $1.5M needs only about $33 an hour loaded cost.
           description:
-            "Measured from the screens users stopped going back and forth between, and how the flows differed by worker type: about 8.5 minutes a day, for 1,300 people, across a working year. The mechanism is the rest of this page: cleaner scanability, quicker decisions, and faster task completion for the reps who run the terminal all day.",
-        },
-        {
-          headline: "In-person research with three salesperson types",
-          description:
-            "Interview scripting, stimulus design, prototype reactions, and synthesis across all three rep archetypes: junior operations, mid-level relationship managers, and senior client leads.",
-        },
-        {
-          headline: "Final recommendations delivered screen-by-screen",
-          description:
-            "Module-by-module: actionable, prioritized, and scoped to the command-line implementation environment.",
+            "Measured from the screens users stopped going back and forth between, and how the flows differed by worker type: about 8.5 minutes a day, for 1,300 people, across a working year.",
         },
         {
           headline: "CRM and design system facelift",
@@ -197,15 +181,7 @@ export default function Page() {
             "Between R&D and development teams ensured that proposed changes were both feasible and prioritized correctly given the platform's technical constraints.",
         },
       ]}
-      bottomImages={[]}
-      closerHero={{
-        src: `${ASSET_BASE}/field-research-whiteboard-synthesis.png`,
-        alt: "Two team members synthesizing field research notes on a whiteboard with sticky-note clusters",
-      }}
-      closer={[
-        "Architectural inquiry isn't a method you can shortcut. The decisions that mattered came from in-person interviews with the actual users, scripted carefully, stimulus prepared, prototypes ready. The research wasn't a survey or a workshop output. It was time spent watching three different rep types do their actual work, then synthesizing what slowed them down.",
-        "In enterprise software with deep platform constraints, the senior design work isn't dreaming up new paradigms. It's understanding what the current system makes hard, and proposing the smallest set of changes that have the largest impact on time-in-task.",
-      ]}
+      outcomesSummary="The important design decision was not to reinvent the terminal. It was to improve the tasks that mattered most within the environment employees already depended on."
       ctaHeadline="Working on a similar enterprise CRM challenge?"
       related={[
         {

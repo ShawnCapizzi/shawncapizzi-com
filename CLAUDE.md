@@ -639,6 +639,83 @@ The design system §8 anti-patterns are enforced. Most-violated to watch for:
   its strongest visual block to `firstLook`; a carousel used there takes
   `className="pt-6 md:pt-8 pb-16 md:pb-24"`. The Lab page keeps its
   text-first showcases on purpose.
+- Refinement pass (November 30, 2026, Shawn's case study brief, page by
+  page with his approval). A refined page drops the pull quotes and the
+  collapsed long-form sections and passes, instead: `insight` (the one
+  defining line, `components/CaseStudyInsight.tsx`, right after The
+  business need), `contribution` (How I solved it, short and always
+  open), `personal` ("What I brought to the work",
+  `components/CaseStudyPersonalContribution.tsx`, placed beside the
+  evidence it describes), and `outcomeList` plus an optional
+  `outcomesSummary` (results as a `.point-list`). The Impact section only
+  renders when `closer` has text. Un-refined pages render as before.
+  Pfizer (`/work/pharma-design-systems`) is the reference page.
+- Section shading (November 30, 2026, Shawn picked option D of four
+  rendered on Pfizer): the insight section carries `.insight-glow`, a soft
+  brand-purple radial glow behind the statement, and every case study's
+  closing ask now carries `.cta-purple-block`, the same wash as the
+  homepage and /how-i-help asks. Brand purple only, no new hue. The
+  business need stays flat on purpose (a lifted band there competed with
+  the insight). Measured on the rendered page with text and the starfield
+  hidden, lightest interior background pixel: insight (14, 26, 58) and
+  ask (15, 28, 64) on a phone; gray labels 5.92:1 or better, secondary
+  text 7.95:1, lavender links 6.81:1. The fixed left-edge ticks are
+  lighter but sit outside the text column.
+- Metric and spacing pass (November 30, 2026, Shawn's call). The metric
+  insight (Bloomberg's $1.5M+) is 56px on a phone and 72px from 1024px
+  (`--text-5xl`, `--text-6xl`), about 1.85x the H1 at each width, with its
+  context line in a second column on desktop, bottom-aligned with the
+  label, and 40px below it on a phone. Lists in running prose (How I
+  solved it, The results) space points 16px apart, since they run two to
+  five lines, and a line that introduces a list binds to it at 12px.
+  When the personal note follows How I solved it directly, How I solved
+  it closes at 0 (`.section-open`) and the note opens joined
+  (`.section-joined`, no rule), so the two read as one story: 48px
+  desktop, 32 phone between them, instead of 160px and a rule. Shawn's
+  rule for this pass: the narratives are approved copy; never shorten or
+  rewrite them to fix a layout. Fix type, spacing, image placement, and
+  the responsive layout instead, and flag copy only for real repetition,
+  a factual error, or a line that adds nothing distinct.
+- Project details panel (November 30, 2026, Shawn picked option C of
+  three rendered): the metadata strip under the hero sits in
+  `.metadata-panel`, the card role's radius, edge, and inset over a
+  vertical brand-purple gradient (13% near the top fading to 3%), half the
+  strength of Shawn's reference. `.metadata-grid` takes one column per
+  item from 1024px (`--meta-cols`, set by the layout) and two below, with a
+  lone last item spanning the row, so the panel never shows an empty cell.
+  Measured on four studies at 1440 and 390: gray labels 5.71:1 or better
+  at the panel's lightest point (CourtVisual on a phone, where its hero's
+  glow reaches the panel). Full strength measured 4.97:1, the reason for
+  half.
+
+- Results stay (November 30, 2026, Shawn's call): a refined page keeps the
+  live results word for word, as headline and description pairs in
+  `outcomeList` (`.point-head` over `.point-detail`, pairs 24px apart), and
+  the brief's one-line summary follows the list. The brief's shorter
+  result lines are not added where a live result already says it.
+  Results lines that only repeat another section are cut with Shawn's
+  approval (the Lab, November 30, 2026). Em dashes in live results become
+  commas, colons, or parentheses; the words stay.
+- All seven studies refined (November 30, 2026). Section names follow the
+  brief where it names its own (`headings` prop): CourtVisual (The
+  opportunity, What I built, The result), the Lab (The opportunity, My
+  approach), and VUI (The challenge, My contribution, The outcome); the
+  four client studies keep the layout's defaults.
+- The Lab (Shawn's calls, November 30, 2026): AI Patient Support keeps its
+  full section until the Live Health Data case study ships, then joins the
+  gallery as a fourth card. Under it, a gallery row of three `.card`
+  tiles (CourtVisual, ClinicalTrialsForMe, Detached Instance Finder: one
+  16:10 image, the brief's line, one `.btn-see` each, so the buttons sit
+  on one baseline), passed as a showcase entry with no title (eyebrow,
+  title, and description are optional on a showcase). Channel Optimizer
+  keeps its own section as a proof of concept for a media tracking and
+  buying tool. The 2018 voice section is two sentences, one paragraph, the
+  video, and the VUI link. 818 visible words, from 1,010.
+- VUI: the hand-drawn conversation map sits beside the defining
+  principle (the brief's instruction), the demo video stays in the hero,
+  and the walk-through keeps the two slides only it shows (companion
+  screens, research).
+- `outcomesSummary` takes one paragraph or an array of paragraphs.
 
 ## Working principles
 

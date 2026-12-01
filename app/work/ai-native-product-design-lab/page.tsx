@@ -2,7 +2,8 @@ import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { VideoWithPlayOverlay } from "@/components/VideoWithPlayOverlay";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
-import Link from "next/link";
+import { InViewVideo } from "@/components/InViewVideo";
+import Image from "next/image";
 import { caseStudyGraph, pageMetadata } from "@/lib/seo";
 
 const META = {
@@ -41,22 +42,78 @@ const EARLIER_EXPERIMENTS = [
 ];
 
 /**
+ * The product gallery under AI Patient Support (November 30, 2026, Shawn's
+ * case study brief): one image, the brief's short description, and one
+ * link per product, so the three actions sit on one baseline. The case
+ * studies behind CourtVisual and the Pfizer governance work are in Related
+ * projects. AI Patient Support keeps its full section above until the Live
+ * Health Data case study ships (Shawn's call); then it joins this row.
+ */
+type GalleryItem = {
+  key: string;
+  label: string;
+  name: string;
+  body: string;
+  href: string;
+  linkLabel: string;
+  image: string;
+  imageAlt: string;
+  /** When set, the tile plays this reel; the image is its poster. */
+  video?: string;
+};
+
+const GALLERY: GalleryItem[] = [
+  {
+    key: "courtvisual",
+    label: "Live product",
+    name: "CourtVisual",
+    body: "A personalized sports discovery app combining live game data, explainable scoring, broadcast information, and ticket access in a single experience.",
+    href: "https://www.courtvisual.com",
+    linkLabel: "Open courtvisual.com",
+    image: "/images/case-studies/07-courtvisual/04-live-slate-watch-and-tickets.png",
+    imageAlt: "CourtVisual live slate: ranked Mets vs Yankees games, each scored with a breakdown and a ticket path",
+  },
+  {
+    key: "clinicaltrialsforme",
+    label: "Preview",
+    name: "ClinicalTrialsForMe",
+    body: "A clinical trial discovery experience focused on making research information more understandable and helping people identify and compare relevant studies.",
+    href: "https://clinicaltrialsforme.com",
+    linkLabel: "Preview clinicaltrialsforme.com",
+    image: "/videos/clinicaltrialsforme-walkthrough-poster.jpg",
+    imageAlt: "ClinicalTrialsForMe preview: search by condition, then compare open studies",
+    video: "/videos/clinicaltrialsforme-walkthrough.mp4",
+  },
+  {
+    key: "detached-instance-finder",
+    label: "Published Figma plugin",
+    name: "Detached Instance Finder",
+    body: "A design-system governance utility that identifies potentially detached components and helps teams detect drift in shared UI libraries.",
+    href: "https://www.figma.com/community/plugin/1639652505677306792",
+    linkLabel: "Open in Figma Community",
+    image: `${ASSET_BASE}/13-detached-instance-finder-cover.jpg`,
+    imageAlt: "Detached Instance Finder cover art: a layer list with one frame flagged as detached, beside the plugin name",
+  },
+];
+
+/**
  * The lab page stays a case study, revised September 2026. What changed:
  *   - AI Patient Support is live, not a concept. The address bar labels
  *     now show the real domain, the reel plays inside a browser frame, and
  *     the copy no longer lists condition counts that drift as the product
  *     grows. The full story moves to the Live Health Data case study when
  *     that page ships; this block then shortens to a pointer.
- *   - A production block names what the lab now ships: CourtVisual live,
- *     AI Patient Support live, ClinicalTrialsForMe in preview. Each shipped
- *     product shows as motion: AI Patient Support's reel in its own block,
- *     then the CourtVisual demo and the ClinicalTrialsForMe reel here. The
- *     ClinicalTrialsForMe reel is the 39-second walkthrough Shawn supplied,
- *     re-encoded to match the others (H.264 CRF 24, faststart, no audio).
+ *   - November 30, 2026 (Shawn's case study brief): the brief's opening,
+ *     principle, approach, and personal note replace the long creative
+ *     background and the pull quotes; the production block became the
+ *     gallery row (GALLERY, above). The ClinicalTrialsForMe card plays the
+ *     39-second walkthrough Shawn supplied (H.264 CRF 24, faststart, no
+ *     audio). Channel Optimizer stays its own section, labeled a proof of
+ *     concept for a media tracking and buying tool (Shawn's words).
  *   - The three Custom GPTs sit in one collapsed "Earlier experiments"
  *     block after the showcases (September 2026), so current products lead.
- *   - No comparisons with other consultants or builders. The challenge,
- *     outcomes, and closer describe Shawn's own part instead: defining the
+ *   - No comparisons with other consultants or builders. The opening and
+ *     outcomes describe Shawn's own part instead: defining the
  *     problem, directing the tools, refining the experience, making the
  *     tradeoffs, and shipping something usable.
  *   - The 2018 voice section links to its own case study.
@@ -67,8 +124,8 @@ export default function Page() {
     <CaseStudyLayout
       structuredData={caseStudyGraph(META)}
       eyebrow="(Case Study)"
-      title="Together, let's use AI to get from idea to insight, then to market faster"
-      subtitle="For the past four years I've used AI to research, design, ship production software, and build working prototypes in days, so stakeholders can see an idea, test and use it, and define a roadmap before committing time and budget."
+      title="AI-native product design: From idea to working software"
+      subtitle="Using AI-assisted research, prototyping, and development to make emerging opportunities tangible, testable, and ready for real-world use."
       heroImage={`${ASSET_BASE}/01-hero-ai-native-design-lab.png`}
       heroImageAlt="AI-Native Design Lab, disease-first patient support hero"
       metadata={[
@@ -85,20 +142,43 @@ export default function Page() {
             "Claude Code · ChatGPT · Next.js · Supabase · Vercel · Tailwind · v0 · Base44 · Midjourney · Runway",
         },
       ]}
+      headings={{
+        challenge: "The opportunity",
+        contribution: "My approach",
+      }}
       challenge={[
-        "I built this lab to answer a practical question from the inside: what can these tools actually do in a regulated, healthcare-adjacent context, and what does it take to turn them into something a person can use?",
-        "My part is the same in every project here. I define the problem, direct the tools, refine the experience, make the tradeoffs, and bring the work into a usable form. The evidence is on this page: AI Patient Support, where every drug page traces to DailyMed, openFDA, or ClinicalTrials.gov; CourtVisual, where every score shows its four factors; the ClinicalTrialsForMe preview; and Detached Instance Finder, published to the Figma Community.",
+        "AI has reduced the time and resources required to explore an idea. But faster execution doesn’t eliminate the need for product strategy, user experience design, technical judgment, or trustworthy information.",
       ]}
-      approach={[
-        "I am classically trained, Pratt BFA in Communications Design and Advertising/Marketing, fine arts background, two decades as a graphic designer, marketer, and senior UX leader. AI experimentation began in 2022, alongside a creative practice that dates back to college. My best friend, now Poet Laureate of Connecticut, and I co-founded a creative arts and music collective at Rider University. We have been collaborating creatively for 25+ years, getting together annually for live performances where I create live visual art alongside his poetry and music.",
-        "In 2022 I started using Midjourney and Runway to generate live visuals during those performances, projected through two or three projectors, tied to lyrics and music in real time. Live performance is an unforgiving classroom for AI tooling. There is no regenerating when the band is playing. Everything I now know about how AI fits into design work started there.",
-        "The lab has expanded since then into healthcare-specific prototypes and tools, and now into production software. The current practice runs on Claude Code and ChatGPT as build partners, with me as the orchestrator: I describe what I want in screenshots, copy, and interaction notes, and direct the tools until the result matches the picture in my head. The stack is the one I use for client work: Next.js, Supabase, and Vercel.",
-      ]}
-      pullQuote={[
-        "Now any idea you can conceive, you can create stimulus to test. That speed-to-market is real.",
-        "AI has become the everyman's opportunity to design and create, and the people who'll win are those with subtle nuance, who can tell good from better from great.",
-        "My AI Native Lab work is about three things: efficiencies in my own work, the ability to help people, and the ability for the companies I work with to generate revenue.",
-      ]}
+      insight={{
+        variant: "statement",
+        eyebrow: "The defining principle",
+        statement:
+          "AI accelerates what we can build. Judgment determines what’s worth building.",
+      }}
+      contribution={
+        <>
+          <p>
+            I combine UX strategy, interaction design, AI-assisted
+            development, and rapid prototyping to move from problem
+            definition to working products.
+          </p>
+          <p>
+            I remain responsible for the product decisions: information
+            architecture, user journeys, data sourcing, interface behavior,
+            tradeoffs, testing, and refinement.
+          </p>
+        </>
+      }
+      personal={{
+        placement: "afterContribution",
+        statement:
+          "I’ve always enjoyed making things with people who see the world differently.",
+        body: [
+          "That curiosity runs from years of collaborating on live art and music performances to the AI-powered products I build today.",
+          "I enjoy experimenting, connecting ideas across disciplines, and making something tangible that others can react to, challenge, and improve.",
+          "AI has dramatically accelerated what I can create, but it hasn’t changed what I value most: good ideas, thoughtful decisions, and the creative energy that comes from making something useful with other people.",
+        ],
+      }}
       projectShowcases={[
         {
           id: "ai-patient-support",
@@ -145,54 +225,45 @@ export default function Page() {
           ],
         },
         {
-          eyebrow: "Production · Designed, built, and shipped solo",
-          title: "From prototypes to production",
-          description: [
-            "The lab now ships. CourtVisual is live at courtvisual.com: every game scored 0 to 10 for what is worth watching, with live fixtures, standings, and broadcast data behind it, and a Supabase backend with row-level security. AI Patient Support is live at aipatientsupport.com. ClinicalTrialsForMe is in preview at clinicaltrialsforme.com, with the architecture complete and the cancer trial path loaded end to end as the demonstrated vertical.",
-            "Three products, one conviction: decisions deserve current truth, rendered plain enough to act on. Each one takes live, authoritative sources and compresses them into a display a person can act on in seconds.",
-          ],
-          links: [
-            { label: "Read the CourtVisual case study", href: "/work/courtvisual" },
-            { label: "Open courtvisual.com", href: "https://www.courtvisual.com" },
-            { label: "Preview clinicaltrialsforme.com", href: "https://clinicaltrialsforme.com" },
-          ],
           customContent: (
-            <div className="space-y-16 md:space-y-20">
-              <figure className="mx-auto max-w-3xl">
-                <VideoWithPlayOverlay
-                  src="/videos/courtvisual-ranking-demo.mp4"
-                  poster="/videos/courtvisual-ranking-poster.jpg"
-                  ariaLabel="CourtVisual ranking demo: the nightly slate scored and ranked, with reasoning on each card"
-                />
-                <figcaption className="small-text mt-4 text-center text-text-tertiary">
-                  CourtVisual: the nightly slate, scored and ranked, with the
-                  reasoning on the card.
-                </figcaption>
-              </figure>
-              <figure className="mx-auto max-w-3xl">
-                <BrowserFrame
-                  src="/videos/clinicaltrialsforme-walkthrough.mp4"
-                  poster="/videos/clinicaltrialsforme-walkthrough-poster.jpg"
-                  url="clinicaltrialsforme.com"
-                  width={720}
-                  fallbackAspect={1372 / 1080}
-                  tiltDegrees={0}
-                  theme="dark"
-                  ariaLabel="ClinicalTrialsForMe walkthrough: search by condition, how readable the open studies are, two studies compared side by side, and the words to call or email a study team"
-                  loop
-                  autoPlay
-                />
-                <figcaption className="small-text mt-4 text-center text-text-tertiary">
-                  ClinicalTrialsForMe, in preview: search by condition, see how
-                  readable each study is, compare two side by side, and get the
-                  words to call or email the study team.
-                </figcaption>
-              </figure>
+            <div className="card-grid grid-cols-1 lg:grid-cols-3">
+              {GALLERY.map((p) => (
+                <article key={p.key} className="flex flex-col card">
+                  <div className="relative aspect-[16/10] bg-bg-raised overflow-hidden">
+                    {p.video ? (
+                      <InViewVideo src={p.video} poster={p.image} />
+                    ) : (
+                      <Image
+                        src={p.image}
+                        alt={p.imageAlt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, 100vw"
+                        className="object-cover object-top"
+                      />
+                    )}
+                  </div>
+                  <div className="card-body flex flex-col flex-1">
+                    <p className="metadata-label">{p.label}</p>
+                    <h3 className="card-title text-text-primary">{p.name}</h3>
+                    <p className="card-text text-text-secondary">{p.body}</p>
+                    <div className="card-foot">
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-see btn-sm"
+                      >
+                        {p.linkLabel}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           ),
         },
         {
-          eyebrow: "Prototype · AI-assisted dashboard, built in v0",
+          eyebrow: "Proof of concept · Media tracking and buying tool, built in v0",
           title: "Channel Optimizer",
           description: [
             "An AI-assisted dashboard for media buying and mix decision support, built in v0. Channel performance, engagement metrics, and AI-generated insights and recommendations: “Increase budget allocation to social media campaigns by 15%,” “Consider reducing radio ad spend and reallocating to higher-performing channels.”",
@@ -206,40 +277,10 @@ export default function Page() {
           ],
         },
         {
-          eyebrow: "Published tool · Figma Community · Design system governance",
-          title: "Detached Instance Finder",
-          description: [
-            "Design-system governance only works if drift is visible. The fastest way a client’s system erodes inside an agency or vendor workflow is the detached instance: a component pulled off the system, modified, and silently disconnected from updates. Figma flags none of this. The layer name turns from purple to black, and the debt accumulates invisibly.",
-            "I built Detached Instance Finder to make that debt visible in seconds. The plugin scans a page or entire file and surfaces likely detaches using two complementary signals. Name match catches the easy case: a frame named like a component, since detaches keep their original name by default. Orphan is the harder one. It flags a plain frame sitting among instance siblings, the one black layer in a row of purple. That second signal catches detaches even after they have been renamed, which name-matching alone cannot. Built with the Figma Plugin API and JavaScript, published to the Figma Community.",
-            "What I find interesting as a design leader: the tell designers use by eye (purple versus black) and the thing the Figma API actually exposes (node type) are the same underlying fact. The plugin does not invent a new method. It makes the invisible visible, so governance becomes something a system owner can enforce, not just preach. This is the same instinct I bring to multi-brand system work at scale.",
-          ],
-          links: [
-            {
-              label: "Open in Figma Community",
-              href: "https://www.figma.com/community/plugin/1639652505677306792",
-            },
-            {
-              label: "See it scaled across 70+ brands",
-              href: "/work/pharma-design-systems",
-            },
-          ],
-          images: [
-            {
-              src: `${ASSET_BASE}/09-detached-instance-finder-community-listing.jpg`,
-              alt: "Detached Instance Finder listing in the Figma Community, showing the plugin cover art and a layer list with one frame flagged as detached among live instances",
-            },
-            {
-              src: `${ASSET_BASE}/10-detached-instance-finder-plugin-ui.jpg`,
-              alt: "Detached Instance Finder plugin UI, showing the detection signal selector (name match, orphan, both), current page versus entire file scope, and a Scan button",
-            },
-          ],
-        },
-        {
           eyebrow: "Before AI · Voice design in 2018",
           title: "The instinct predates the tools",
           description: [
-            "This pattern did not start with AI. In 2018, before “conversational design” was a discipline anyone hired for, I built a voice-first medication-adherence prototype as an Alexa Skill on the Amazon Echo. Adherence was already a multi-billion-dollar problem, and every existing solution asked the patient to do the one thing they were already failing at: remember to look at a screen. The question was what a reminder looks like if you never have to look at it, if you can just ask and be answered in the room where you live.",
-            "I started where voice forces you to start, with the conversation and not the device. I wrote the directed dialog prompts, mapped every intent, utterance, and slot, and drew the full conversation tree by hand before any prototype existed. The chart below is that architecture: user utterance to identified intent, to conditions of response, to device-specific response, to follow-up. Then I prototyped in SaySpring and tested with real people, designing the repair paths for when the skill heard the wrong thing and making sure it never left the user without a next move.",
+            "This pattern did not start with AI. In 2018, before “conversational design” was a discipline anyone hired for, I built a voice-first medication-adherence prototype as an Alexa Skill on the Amazon Echo.",
             "It is the same instinct the AI work runs on. The architecture around the interaction is the product, whether the surface is a voice skill in 2018 or an AI agent today: map the intent before the interface, design the repair before the success state, and treat what the system says as carefully as what it does. I build for new touchpoints early, on purpose, so that by the time a team needs them I have already learned where they break.",
           ],
           links: [
@@ -250,13 +291,6 @@ export default function Page() {
             {
               label: "See the conversational-design discipline behind it",
               href: "/engagements#advisory",
-            },
-          ],
-          images: [
-            {
-              src: "/images/case-studies/06-vui-voice-pill-tracker/02-vui-dialog-chart.jpg",
-              alt: "A hand-mapped voice dialog chart for a 2018 medication-adherence Alexa Skill: user utterance to identified intent to conditions of response to device-specific response to conversation follow-up, across three branches.",
-              maxWidthClass: "max-w-2xl",
             },
           ],
           customContent: (
@@ -299,11 +333,11 @@ export default function Page() {
           </ul>
         </CollapsibleSection>
       }
-      outcomes={[
+      outcomeList={[
         {
           headline: "Production software, designed, built, and shipped solo",
           description:
-            "CourtVisual and AI Patient Support live, ClinicalTrialsForMe in preview. Research through deploy, with Claude Code and ChatGPT as working partners, not demos.",
+            "Research through deploy, with Claude Code and ChatGPT as working partners, not demos.",
         },
         {
           headline: "Working prototypes built in days, not weeks",
@@ -323,23 +357,10 @@ export default function Page() {
         {
           headline: "A repeatable methodology for integrating AI into business workflows",
           description:
-            "Custom frameworks feed AI the inputs it needs to produce real strategic work, tailored to your business, not generic output. Experience strategy and creative are extended by AI, not replaced by it.",
+            "Custom frameworks feed AI the inputs it needs to produce real strategic work, tailored to your business, not generic output.",
         },
       ]}
-      closer={[
-        "When I advise a team on AI, I can also build a working version, so the decision rests on something people can use and test.",
-        "AI is not a strategy. It is a tool. The teams that win with AI long-term are not the ones with the best models. They are the ones who treated the experience architecture around the model as the actual work.",
-        <>
-          That is the lab, and it is what I bring into{" "}
-          <Link
-            href="/engagements"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            client engagements
-          </Link>
-          .
-        </>,
-      ]}
+      outcomesSummary="Working products and prototypes let teams evaluate ideas earlier, clarify requirements, test user experience assumptions, and make better-informed investment decisions."
       ctaHeadline="Working through AI integration in your team?"
       related={[
         {

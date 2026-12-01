@@ -372,11 +372,36 @@ The editorial label/value pattern that appears on case studies.
 Layout: a strip of label and value pairs, 2 columns on a phone, 4 from 768px
 Label: .metadata-label (Geist Mono 12px, uppercase, tertiary gray)
 Value: .metadata-value (16px, 500, off-white)
+Panel (November 30, 2026): .metadata-panel, card radius, edge, and inset, over a
+       brand-purple gradient (13% to 3%, top to bottom); .metadata-grid, one column
+       per item from 1024px, two below, a lone last item spanning the row
 Format: (YEAR) 2023
         (TIMELINE) 3 Months
         (SERVICES) Design System · Branding
         (LIVE) Visit site ↗
 ```
+
+### Case study insight and personal note (November 30, 2026)
+
+Two case study sections from the case study refinement brief, both in `components/CaseStudyLayout.tsx` props.
+
+```
+Insight (components/CaseStudyInsight.tsx): one per case study, after The business need
+  Variants: statement · metric (verified number) · visual (statement beside real work)
+  Label: .eyebrow, optional ("The defining decision")
+  Statement: .insight-statement, the H1 sizes (30 / 39px) at weight 500, on .thesis-line
+  Metric: .insight-metric 56 / 72px (--text-5xl, --text-6xl), about 1.85x the H1 at each width;
+          label 20 / 24px; context in its own column beside it on desktop, 40px below on a phone
+  Semantics: the statement is the section H2; never a second H1
+Personal note (components/CaseStudyPersonalContribution.tsx): "What I brought to the work"
+  Label: .eyebrow, always the same words
+  Statement: .card-title + .personal-statement (20 / 24px), 24px to the body
+  Body: .prose-block, first person, about 50 to 100 words
+  Optional aside: one real project image beside it (.split-grid)
+  Always open: no accordion, no hover reveal, no panel, no icon
+```
+
+The insight carries the page's one hash rule; results use `.point-list`. Its section carries `.insight-glow` (a soft brand-purple radial glow), and the case study closing ask carries `.cta-purple-block`, the homepage's ask wash: the two shaded moments on a case study page.
 
 ### Navigation
 

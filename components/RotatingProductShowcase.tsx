@@ -38,13 +38,23 @@ export function RotatingProductShowcase({
       // glow below ran 3px past the viewport and made the page scroll
       // sideways. Clip only the x axis; the vertical bleed is untouched.
       className="w-full overflow-x-clip"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      // A mouse pauses on hover. A finger has no hover (iOS Safari does
+      // not reliably fake one here), so touch and pen toggle the pause
+      // with a tap on the image instead (November 30, 2026).
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setIsPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setIsPaused(false);
+      }}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
       {/* Image stage with atmospheric cloud */}
       <div
+        onPointerUp={(e) => {
+          if (e.pointerType !== "mouse") setIsPaused((v) => !v);
+        }}
         style={{
           position: "relative",
           width: "100%",
@@ -159,7 +169,12 @@ export function RotatingProductShowcase({
               letterSpacing: "0.05em",
             }}
           >
-            HOVER TO PAUSE
+            {/* Each device gets the gesture it has: hover where a pointer
+                can hover, tap on a touch screen (Shawn's call). */}
+            <span className="hidden [@media(hover:hover)]:inline">
+              HOVER TO PAUSE
+            </span>
+            <span className="[@media(hover:hover)]:hidden">TAP TO PAUSE</span>
           </div>
         )}
         {isPaused && (

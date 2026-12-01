@@ -1,5 +1,6 @@
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { BrowserFrame } from "@/components/BrowserFrame";
+import Image from "next/image";
 import Link from "next/link";
 import { caseStudyGraph, pageMetadata } from "@/lib/seo";
 
@@ -25,7 +26,7 @@ export default function Page() {
     <CaseStudyLayout
       structuredData={caseStudyGraph(META)}
       eyebrow="(Service Design · Patient Navigation)"
-      title="A Patient Navigation Platform for Women Facing Bias in Cancer Care"
+      title="A patient navigation platform for women facing bias in cancer care"
       subtitle="Built with The Chrysalis Initiative. Recognized with a D&AD Pencil for Future Impact, 2022."
       heroImage={`${ASSET_BASE}/01-hero-erase-the-line-campaign-poster.jpeg`}
       heroImageAlt="Erase The Line campaign poster, patient navigation platform"
@@ -36,63 +37,16 @@ export default function Page() {
         { label: "RECOGNITION", value: "D&AD Pencil, Future Impact 2022" },
       ]}
       challenge={[
-        "Women of color in the United States face a documented healthcare gap. They receive inconsistent standard of care across regions and providers. They are profiled based on assumed insurance coverage. They are assumed, often incorrectly, to lack health literacy. These assumptions affect what tests are ordered, what conversations are had, what referrals are made, and ultimately what outcomes follow.",
-        "Late diagnoses follow bias. Worse outcomes follow late diagnoses. Many patients avoid the system altogether because they know what's waiting for them inside it.",
-        "The Chrysalis Initiative, founded by Jamila, built the Cancer Equality App as the product response to that gap. The Erase The Line campaign was the wrapper that brought the platform to a national audience. The app itself was the actual work: a navigation platform that connected patients with trained coaches and peer navigators, putting tools, documentation, advocacy language, and verified provider data directly in the hands of patients managing breast cancer care.",
-        "Before any of that existed, the coaching program ran on a spreadsheet and an email thread. A founder had built something real, matching breast cancer patients with trained coaches, many of whom had been through it themselves, but the operation lived in a document passed by hand. It worked at a small scale and made growth impossible. The constraint was never usability. It was operational: a human service that could not expand on the infrastructure holding it up.",
+        "Women experiencing bias in cancer care needed access to trusted coaching, practical advocacy tools, and help navigating treatment decisions.",
+        "The Chrysalis Initiative had developed a valuable coaching service, but much of its operation relied on spreadsheets and email. Supporting more patients required a scalable service infrastructure.",
       ]}
-      approach={[
-        "The work was to redesign a service, not just ship an app. Research started backstage, with the founder, on how coaches were recruited and how patients were matched to them. Then contextual inquiry with the coaches themselves, on how they cataloged patient conversations and reached their training materials. Only then did the two-sided product take shape. The coach-facing experience supported onboarding and the record coaches kept about the patients in their care. The patient-facing dashboard gave users visibility into their engagements, notes from sessions with their coach, and direct communication with the coaching team. Four communication flows, founder to coach, coach to coach, coach to patient, and patient to coach, became one role-segmented system: a workflow consolidation before it was a product.",
-        <>
-          <Link
-            href="/engagements#leadership"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            I led product design across both sides of the platform
-          </Link>
-          , working directly with the initiative owner, account team, creative
-          team, SharePoint developers, and a Salesforce CMS specialist.
-        </>,
-        "The product included coach and peer navigation, the heart of the platform, matching patients with trained coaches who had often been through breast cancer themselves, alongside a peer community of others on similar journeys. Education modules helped users recognize racism and bias in healthcare interactions, not abstractly, but in the specific patterns that show up in oncology care. Documentation tools designed to record symptoms, concerns, and provider responses before, during, and after appointments, simple enough to use under stress, detailed enough to create a record that mattered. Advocacy guides giving step-by-step language for addressing concerns and requesting appropriate care. Community support connecting users to others with similar experiences. A healthcare provider directory with ratings and reviews focused on culturally competent care.",
-        "The hard part wasn't deciding what to build. It was the language. Every screen had to be empowering without being patronizing. Every feature had to respect that the user might be in crisis. The design had to feel like a tool that trusts the user, not one that's trying to fix her.",
-      ]}
-      pullQuote={[
-        "This is one of the few times where the metrics actually could convert to lives saved.",
-        "Before this, the support was email and Excel documents distributed by hand.",
-        "After, there was a live dashboard, real tracking, refinement based on coach usage data.",
-        "It's not many times in your life you get to work with such a brilliant team on such an important topic.",
-      ]}
-      firstLookImages={[
-        {
-          src: `${ASSET_BASE}/02-app-marketing-site-laptop.jpeg`,
-          alt: "App marketing site rendered on laptop",
-        },
-        {
-          src: `${ASSET_BASE}/03-sign-up-and-logged-in-view-wireframes.jpeg`,
-          alt: "Sign up page and logged-in view wireframes",
-        },
-      ]}
-      processCarousel={
-        <section
-          aria-labelledby="bc-navi-platform-walkthrough"
-          className="section mx-auto max-w-content px-6"
-        >
-          <div className="mb-8 md:mb-10 max-w-2xl mx-auto text-center">
-            <p className="eyebrow">(The platform in motion)</p>
-            <h2
-              id="bc-navi-platform-walkthrough"
-              className="subhead-editorial mt-3"
-            >
-              What replaced the email and Excel
-            </h2>
-            <p className="body-text mt-4 text-text-secondary">
-              A 44-second walkthrough of the live platform: the public marketing
-              site, the personal coach pairing, the patient-facing dashboard, and
-              the breast cancer education modules.
-            </p>
-          </div>
-
-          <div className="flex justify-center">
+      insight={{
+        variant: "visual",
+        eyebrow: "The defining decision",
+        statement:
+          "The challenge wasn\u2019t replacing a spreadsheet. It was making human support scalable.",
+        media: (
+          <figure>
             <BrowserFrame
               src="/videos/bc-navi-coach-dashboard.mp4"
               poster="/videos/bc-navi-coach-dashboard-poster.jpg"
@@ -105,29 +59,93 @@ export default function Page() {
               loop
               autoPlay
             />
-          </div>
-        </section>
+            <figcaption className="small-text text-center text-text-tertiary">
+              A 44-second walkthrough of the prototype: the public
+              marketing site, the personal coach pairing, the patient-facing
+              dashboard, and the breast cancer education modules.
+            </figcaption>
+          </figure>
+        ),
+      }}
+      contribution={
+        <>
+          <p>
+            <Link
+              href="/engagements#leadership"
+              className="text-link hover:text-link-hover transition-colors"
+            >
+              I led product and service design across the patient and coach
+              experiences
+            </Link>
+            , beginning with research into the program’s operations and
+            coaching workflows.
+          </p>
+          <p>
+            The resulting platform connected coach onboarding, patient
+            matching, session records, communication, and education within a
+            role-based experience.
+          </p>
+          <p>
+            Careful attention to content, language, and usability helped
+            ensure the platform could support people navigating difficult
+            healthcare decisions without adding unnecessary complexity.
+          </p>
+        </>
       }
-      outcomes={[
+      // The brief's dash before "the founder" is a colon here, Shawn's
+      // call: punctuation only, wording unchanged.
+      personal={{
+        placement: "afterContribution",
+        statement: "Some projects remind you why you chose this profession.",
+        body: [
+          "This was one of them. I worked with a remarkable team on something far more important than launching another digital product.",
+          "Before designing screens, I wanted to understand the people making the coaching program work: the founder, the coaches, and ultimately the women relying on that support.",
+          "Working together, we translated a highly personal service into a digital experience that could reach more people without losing sight of the relationships that made it valuable.",
+          "It\u2019s the kind of work I\u2019m proud to have been part of.",
+        ],
+        aside: (
+          <div className="relative w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated">
+            <Image
+              src={`${ASSET_BASE}/operational-platform-marketing.jpg`}
+              alt="BC Navi platform marketing moment: documentary still, App Store listing, and the iPad-rendered member experience"
+              width={1920}
+              height={1080}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="w-full h-auto block"
+            />
+          </div>
+        ),
+      }}
+      firstLookImages={[
+        {
+          src: `${ASSET_BASE}/02-app-marketing-site-laptop.jpeg`,
+          alt: "App marketing site rendered on laptop",
+        },
+        {
+          src: `${ASSET_BASE}/03-sign-up-and-logged-in-view-wireframes.jpeg`,
+          alt: "Sign up page and logged-in view wireframes",
+        },
+      ]}
+      // The live results, word for word, except as noted (Shawn's call,
+      // November 30, 2026): the trial and standard-of-care figures follow the
+      // published source, MM+M's 2022 Best in Show write-up ("a 50% increase
+      // in trial enrollment by Black women", "93% of participants reporting
+      // improved care"), and the two results with no source are cut.
+      outcomeList={[
         {
           headline: "Recognized with a D&AD Pencil",
           description:
             "Future Impact Initiative, 2022. Top 1% of design awards globally, peer-recognized signal that the work mattered.",
         },
         {
-          headline: "Clinical trial participation doubled among program users",
+          headline: "Reported 50% rise in clinical trial enrollment among program users",
           description:
             "Patients who used the platform were significantly more likely to participate in trials that could improve their care.",
         },
         {
-          headline: "50% found the support to seek other opinions and better care",
+          headline: "93% of users reported improved standard of care",
           description:
-            "The platform gave users language, documentation, and confidence to advocate for themselves inside the healthcare system.",
-        },
-        {
-          headline: "100% of users reported improved standard of care",
-          description:
-            "And patient trust rose 28%. Outcomes that mean something in oncology specifically.",
+            "Outcomes that mean something in oncology specifically.",
         },
         {
           headline: "National reach for the initiative",
@@ -141,14 +159,6 @@ export default function Page() {
         },
       ]}
       bottomImages={[
-        {
-          src: `${ASSET_BASE}/operational-platform-marketing.jpg`,
-          alt: "BC Navi platform marketing moment: documentary still, App Store listing, and the iPad-rendered member experience",
-        },
-        {
-          src: `${ASSET_BASE}/operational-platform-screens.jpg`,
-          alt: "BC Navi platform screens: sign-up page intake and member logged-in dashboard view",
-        },
         {
           src: `${ASSET_BASE}/04-patient-connection-wireframe-detail.jpeg`,
           alt: "Patient connection wireframe detail",

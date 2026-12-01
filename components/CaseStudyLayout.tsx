@@ -1,12 +1,17 @@
 // Destination: components/CaseStudyLayout.tsx
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { VideoWithPlayOverlay } from "@/components/VideoWithPlayOverlay";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { JsonLd } from "@/components/JsonLd";
 import { KeepHyphens } from "@/components/KeepHyphens";
+import {
+  CaseStudyInsight,
+  type CaseStudyInsightProps,
+} from "@/components/CaseStudyInsight";
+import { CaseStudyPersonalContribution } from "@/components/CaseStudyPersonalContribution";
 
 
 interface MetadataItem {
@@ -39,15 +44,18 @@ interface ProjectShowcase {
    *  showcase (e.g. /work/ai-native-product-design-lab#ai-patient-support).
    *  Rendered with scroll-mt to clear the fixed 88px header. */
   id?: string;
-  eyebrow: string;
-  title: string;
-  description: string[];
+  /** Eyebrow, title, and description are optional together: an entry
+   *  without a title is a bare row of customContent, such as the Lab's
+   *  product gallery, whose cards carry their own labels and titles. */
+  eyebrow?: string;
+  title?: string;
+  description?: string[];
   images?: {
     src: string;
     alt: string;
     /** When set, wraps this image in a BrowserFrame with the given URL bar label.
      *  Optional `aspectRatio` (W/H as a number, e.g. 4/3 or 16/10) forces a
-     *  uniform viewport size — use when pairing two browser-framed images in
+     *  uniform viewport size; use when pairing two browser-framed images in
      *  a grid that need to render at exactly the same height. */
     browserFrame?: { url: string; aspectRatio?: number };
     /** Optional max-width utility (e.g. "max-w-xl") to cap a single image's
@@ -65,7 +73,7 @@ interface ProjectShowcase {
 
 interface CaseStudyLayoutProps {
   eyebrow: string;
-  /** Title — accepts a string OR ReactNode. Wrapping is handled by text-balance
+  /** Title: accepts a string OR ReactNode. Wrapping is handled by text-balance
    *  on the h1, so manual <br /> breaks are not needed. ReactNode is kept here
    *  to support inline emphasis (<em>, <span>) if a case study wants it. */
   title: ReactNode;
@@ -82,7 +90,28 @@ interface CaseStudyLayoutProps {
   heroSlot?: ReactNode;
   metadata: MetadataItem[];
   challenge: string[];
-  approach: ReactNode[];
+  /** Long-form approach, shown collapsed under "How I solved it". Pages
+   *  refined in the November 30, 2026 pass use `contribution` instead. */
+  approach?: ReactNode[];
+  /** November 30, 2026 refinement: the short "How I solved it" section,
+   *  always open. Takes any block content (paragraphs, a .point-list),
+   *  rendered inside a .prose-block. Replaces `approach` when set. */
+  contribution?: ReactNode;
+  /** The one defining insight, rendered right after the business need
+   *  unless the page moves it (see CaseStudyInsight). */
+  insight?: CaseStudyInsightProps;
+  /** "What I brought to the work". `placement` picks where it lands so it
+   *  sits beside the evidence it describes; the default is just before
+   *  The results. */
+  personal?: {
+    statement: ReactNode;
+    body: ReactNode[];
+    aside?: ReactNode;
+    placement?: "afterContribution" | "beforeShowcases" | "beforeResults";
+  };
+  /** Optional per-page section headings. The layout defaults (The business
+   *  need, How I solved it, The results) are Shawn's November 2026 call. */
+  headings?: { challenge?: string; contribution?: string; results?: string };
   pullQuote?: string | string[];
   /** Optional ReactNode rendered immediately below the pull quote, before the
    *  approach. Used to lift a key visual (e.g. a progression) high on the page. */
@@ -101,11 +130,22 @@ interface CaseStudyLayoutProps {
   processCarousel?: ReactNode;
   /** Optional per-project showcases (eyebrow + title + description + images per project). Rendered after approach. */
   projectShowcases?: ProjectShowcase[];
-  outcomes: Outcome[];
+  /** Headline and description pairs. Refined pages use `outcomeList`. */
+  outcomes?: Outcome[];
+  /** November 30, 2026 refinement: results as points (.point-list). A
+   *  point is a short line, or a headline and description pair (the live
+   *  results, kept word for word at Shawn's request). Replaces `outcomes`
+   *  when set. */
+  outcomeList?: (ReactNode | Outcome)[];
+  /** Optional paragraph after the results list, e.g. "The larger
+   *  contribution". */
+  /** One closing paragraph, or several (each string is one paragraph). */
+  outcomesSummary?: ReactNode | ReactNode[];
   bottomImages?: CaseStudyImage[];
   /** Optional full-width hero image rendered just before the closer section. */
   closerHero?: { src: string; alt: string };
-  closer: ReactNode[];
+  /** "The impact", collapsed. Omitted when empty. */
+  closer?: ReactNode[];
   ctaHeadline: string;
   related?: RelatedCaseStudy[];
   /** JSON-LD for this case study (Article plus breadcrumbs), built with
@@ -115,6 +155,15 @@ interface CaseStudyLayoutProps {
    *  outcomes. Used for small archives (e.g. the Lab's Earlier experiments)
    *  that should not carry the weight of a full showcase. */
   afterShowcases?: ReactNode;
+}
+
+function isOutcome(point: unknown): point is Outcome {
+  return (
+    typeof point === "object" &&
+    point !== null &&
+    "headline" in point &&
+    "description" in point
+  );
 }
 
 function isAnimated(src: string): boolean {
@@ -176,6 +225,32 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
     : [];
   const leadQuote = quotes[0];
   const restQuotes = quotes.slice(1);
+  const approach = props.approach ?? [];
+  const closer = props.closer ?? [];
+  const headings = {
+    challenge: props.headings?.challenge ?? "The business need",
+    contribution: props.headings?.contribution ?? "How I solved it",
+    results: props.headings?.results ?? "The results",
+  };
+  const personalAt = props.personal?.placement ?? "beforeResults";
+  const showApproachSection =
+    !!props.contribution ||
+    approach.length > 0 ||
+    restQuotes.length > 0 ||
+    !!props.afterQuote;
+  // When the personal note follows How I solved it directly, the two read
+  // as one story: How I solved it closes at 0 (.section-open) and the note
+  // opens at the tight gap with no rule (.section-joined).
+  const personalJoined =
+    !!props.personal && personalAt === "afterContribution" && showApproachSection;
+  const personalBlock = props.personal ? (
+    <CaseStudyPersonalContribution
+      statement={props.personal.statement}
+      body={props.personal.body}
+      aside={props.personal.aside}
+      joined={personalJoined}
+    />
+  ) : null;
 
   return (
     <article>
@@ -202,7 +277,7 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
             {props.subtitle}
           </p>
 
-          {/* Hero — custom slot (e.g. tilted phones) if provided, else video, else image. */}
+          {/* Hero: custom slot (e.g. tilted phones) if provided, else video, else image. */}
           {props.heroSlot ? (
             <div className="mt-12 md:mt-16">{props.heroSlot}</div>
           ) : (
@@ -229,14 +304,22 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
             </div>
           )}
 
-          {/* Metadata block */}
-          <div className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 border-t border-border-subtle pt-10">
-            {props.metadata.map((item) => (
-              <div key={item.label}>
-                <p className="metadata-label">({item.label})</p>
-                <p className="metadata-value">{item.value}</p>
-              </div>
-            ))}
+          {/* Metadata block: the project details panel (November 30,
+              2026). The grid takes one column per item from 1024px, so a
+              row of three, four, or five is always full; see
+              .metadata-panel in app/globals.css. */}
+          <div className="metadata-panel mt-12 md:mt-16">
+            <div
+              className="metadata-grid"
+              style={{ "--meta-cols": props.metadata.length } as CSSProperties}
+            >
+              {props.metadata.map((item) => (
+                <div key={item.label}>
+                  <p className="metadata-label">({item.label})</p>
+                  <p className="metadata-value">{item.value}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -274,7 +357,7 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
             </blockquote>
           )}
           <h2 className="section-title">
-            The business need
+            {headings.challenge}
           </h2>
           <div className="max-w-3xl text-text-secondary prose-block">
             {props.challenge.map((para, i) => (
@@ -285,9 +368,23 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
       </section>
 
       {/* ============================================================
-          THE APPROACH + optional pull quote (section epigraph)
+          THE DEFINING INSIGHT (optional, November 30, 2026)
+          One statement, metric, or statement beside proof, right after
+          the business need it answers.
           ============================================================ */}
-      <section className="section border-t border-border-subtle">
+      {props.insight && <CaseStudyInsight {...props.insight} />}
+
+      {/* ============================================================
+          THE APPROACH + optional pull quote (section epigraph)
+          A refined page passes `contribution`, which renders open; the
+          long-form `approach` stays collapsed as before.
+          ============================================================ */}
+      {showApproachSection && (
+      <section
+        className={`section border-t border-border-subtle${
+          personalJoined ? " section-open" : ""
+        }`}
+      >
         <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12">
           {restQuotes.length > 0 && (
             <blockquote className="mb-12 md:mb-16 max-w-3xl hash-rule pl-6 md:pl-10 py-2">
@@ -310,15 +407,29 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
             <div className="mb-12 md:mb-16">{props.afterQuote}</div>
           )}
 
-          <CollapsibleSection id="approach-detail" heading="How I solved it">
-            <div className="max-w-3xl text-text-secondary prose-block">
-              {props.approach.map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
-          </CollapsibleSection>
+          {props.contribution ? (
+            <>
+              <h2 className="section-title">{headings.contribution}</h2>
+              <div className="max-w-3xl text-text-secondary prose-block">
+                {props.contribution}
+              </div>
+            </>
+          ) : (
+            approach.length > 0 && (
+              <CollapsibleSection id="approach-detail" heading={headings.contribution}>
+                <div className="max-w-3xl text-text-secondary prose-block">
+                  {approach.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </CollapsibleSection>
+            )
+          )}
         </div>
       </section>
+      )}
+
+      {personalAt === "afterContribution" && personalBlock}
 
       {/* ============================================================
           PROCESS CAROUSEL (optional)
@@ -348,6 +459,8 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
           Each project: eyebrow, title, description paragraphs, optional images.
           Rendered after processCarousel, before The results.
           ============================================================ */}
+      {personalAt === "beforeShowcases" && personalBlock}
+
       {props.projectShowcases && props.projectShowcases.length > 0 && (
         <section className="border-t border-border-subtle">
           <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12 py-16 md:py-24 space-y-20 md:space-y-28">
@@ -357,16 +470,19 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
                 id={project.id}
                 className="border-b border-border-subtle last:border-b-0 pb-20 md:pb-28 last:pb-0 scroll-mt-24 md:scroll-mt-32"
               >
+                {project.title && (
                 <div className="max-w-3xl">
-                  <p className="eyebrow">{project.eyebrow}</p>
+                  {project.eyebrow && <p className="eyebrow">{project.eyebrow}</p>}
                   <h3 className="section-title">
                     {project.title}
                   </h3>
+                  {project.description && project.description.length > 0 && (
                   <div className="text-text-secondary prose-block">
                     {project.description.map((para, p) => (
                       <p key={p}>{para}</p>
                     ))}
                   </div>
+                  )}
 
                   {project.links && project.links.length > 0 && (
                     <div className="mt-7 md:mt-8 flex flex-wrap gap-3">
@@ -387,6 +503,7 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
                     </div>
                   )}
                 </div>
+                )}
 
                 {project.customContentBefore && (
                   <div className="mt-10 md:mt-14">{project.customContentBefore}</div>
@@ -443,7 +560,9 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
                 )}
 
                 {project.customContent && (
-                  <div className="mt-12 md:mt-16">{project.customContent}</div>
+                  <div className={project.title ? "mt-12 md:mt-16" : undefined}>
+                    {project.customContent}
+                  </div>
                 )}
               </article>
             ))}
@@ -459,26 +578,62 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
       {/* ============================================================
           SELECTED OUTCOMES + optional bottom images
           ============================================================ */}
+      {personalAt === "beforeResults" && personalBlock}
+
       <section className="section border-t border-border-subtle">
         <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12">
           <h2 className="section-title">
-            The results
+            {headings.results}
           </h2>
-          <div className="space-y-8 md:space-y-10 max-w-3xl">
-            {props.outcomes.map((outcome, i) => (
-              <div
-                key={i}
-                className="hash-rule pl-6 md:pl-8"
+          {props.outcomeList ? (
+            /* November 30, 2026 refinement: results as short points, the
+               site's list pattern (.point-list), so the hash rule is left
+               to the one defining insight. */
+            <div className="prose-block max-w-3xl">
+              <ul
+                className={`point-list text-text-primary${
+                  props.outcomeList.some(isOutcome) ? " point-list-pairs" : ""
+                }`}
               >
-                <p className="text-lg md:text-xl font-semibold text-text-primary mb-2 leading-tight">
-                  {outcome.headline}
-                </p>
-                <p className="body-text text-text-secondary">
-                  {outcome.description}
-                </p>
-              </div>
-            ))}
-          </div>
+                {props.outcomeList.map((point, i) =>
+                  isOutcome(point) ? (
+                    <li key={i}>
+                      <span className="point-head">{point.headline}</span>
+                      <span className="point-detail">{point.description}</span>
+                    </li>
+                  ) : (
+                    <li key={i}>{point}</li>
+                  )
+                )}
+              </ul>
+              {props.outcomesSummary && (
+                (Array.isArray(props.outcomesSummary)
+                  ? props.outcomesSummary
+                  : [props.outcomesSummary]
+                ).map((para, i) => (
+                  <p key={i} className="text-text-secondary">
+                    {para}
+                  </p>
+                ))
+              )}
+            </div>
+          ) : (
+            <div className="space-y-8 md:space-y-10 max-w-3xl">
+              {(props.outcomes ?? []).map((outcome, i) => (
+                <div
+                  key={i}
+                  className="hash-rule pl-6 md:pl-8"
+                >
+                  <p className="text-lg md:text-xl font-semibold text-text-primary mb-2 leading-tight">
+                    {outcome.headline}
+                  </p>
+                  <p className="body-text text-text-secondary">
+                    {outcome.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
 
           {props.bottomImages && props.bottomImages.length > 0 && (
             <div className="mt-16 md:mt-20 card-grid grid-cols-1 md:grid-cols-2">
@@ -540,22 +695,27 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
       {/* ============================================================
           WHAT THIS MEANS (closer)
           ============================================================ */}
+      {closer.length > 0 && (
       <section className="section border-t border-border-subtle">
         <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12">
           <CollapsibleSection id="closer-detail" heading="The impact">
             <div className="max-w-3xl text-text-primary prose-block">
-              {props.closer.map((para, i) => (
+              {closer.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
           </CollapsibleSection>
         </div>
       </section>
+      )}
 
       {/* ============================================================
           CTA BLOCK
           ============================================================ */}
-      <section className="section-close ask-rule">
+      {/* The homepage's closing-ask wash (November 30, 2026, Shawn's
+          call), so every case study's ask matches FinalCTA and
+          /how-i-help. */}
+      <section className="cta-purple-block section-close ask-rule">
         <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12 text-center">
           <h2 className="section-title max-w-3xl mx-auto">
             {props.ctaHeadline}
@@ -566,7 +726,7 @@ export function CaseStudyLayout(props: CaseStudyLayoutProps) {
               teams before the button. Line edited November 23, 2026 (Shawn's
               call); do not rewrite without him. */}
           <p className="lead-text text-text-secondary max-w-2xl mx-auto text-balance">
-            I help teams see what's in the way, sharpen the thinking, and
+            I help teams see what&apos;s in the way, sharpen the thinking, and
             move forward with clear evidence.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-center">

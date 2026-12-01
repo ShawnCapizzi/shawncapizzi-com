@@ -28,8 +28,8 @@ export default function Page() {
     <CaseStudyLayout
       structuredData={caseStudyGraph(META)}
       eyebrow="(Case Study)"
-      title="12 fragmented sales tools updated to one optimized new design system"
-      subtitle="Adoption rose from 65% to 92%, while search time fell 40%."
+      title="From 12 fragmented pharma sales tools to one scalable design system"
+      subtitle="A unified Veeva and Salesforce-integrated experience built around how pharmaceutical representatives engage healthcare professionals."
       heroImage={`${ASSET_BASE}/01-hero-lead-brand-wireframe-to-product.png`}
       heroImageAlt="Lead MS brand homepage wireframe alongside the finished product"
       metadata={[
@@ -40,35 +40,75 @@ export default function Page() {
         { label: "FOCUS", value: "Workflow optimization · rep enablement" },
       ]}
       challenge={[
-        "Pharmaceutical sales reps were juggling 12 different sales tools across a major neurological brand portfolio. Each tool had its own navigation, its own taxonomy, its own visual structure. All of them ran on Veeva with Salesforce integration, but they weren't operating as a system.",
-        "Reps had to relearn navigation every time they switched products. Brand managers maintained independent approaches that drifted further apart with each release. Regulatory reviews repeated similar conversations across separate tools. Development resources were duplicated across teams who weren't talking to each other.",
-        "The friction wasn't obvious to executives. But it was costing time, money, and the confidence reps needed in conversations with healthcare providers, conversations that often ran 45 seconds to six minutes to a 12-minute coffee chat, with no way to predict in advance which version it would be.",
+        "Sales representatives navigated 12 disconnected tools, each with its own content taxonomy, navigation, and workflows. In unpredictable HCP conversations, finding and sharing the right information quickly was essential.",
       ]}
-      approach={[
+      // The brief's dash after "45 seconds" is a comma here, Shawn's call:
+      // punctuation only, wording unchanged.
+      insight={{
+        variant: "visual",
+        eyebrow: "The defining insight",
+        statement: "An HCP conversation might last 45 seconds, or 12 minutes.",
+        context:
+          "The interface needed to support a quick exchange, a deeper clinical discussion, and reliable post-call follow-up.",
+        media: (
+          <div className="relative w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated">
+            <Image
+              src={`${ASSET_BASE}/carousel-04-product-sales-rep-crm.png`}
+              alt="The finished sales rep CRM: an HCP profile with call history, the tiles shown in recent calls, recommended next-best tiles, and call notes"
+              width={1008}
+              height={758}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="w-full h-auto block"
+            />
+          </div>
+        ),
+      }}
+      contribution={
         <>
-          <Link
-            href="/engagements#leadership"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            I came onto the engagement at the pitch stage
-          </Link>
-          , helping define the opportunity, prototype the proposed system, and
-          ultimately win the business. Once the work was won, I partnered with
-          brand managers internally to map components to each brand&apos;s
-          particular content needs, and with development teams to ensure
-          templates and design system rules would scale across the current
-          portfolio and through future product indication expansion.
-        </>,
-        "The result was a modular enterprise design system, built around the rep\u2019s actual call workflow, from pre-call plan to post-call send, so the tools removed steps instead of adding them. Thirty-three reusable components. Unified navigation structure. Standardized taxonomy. Flexible content architecture that supported both 45-second elevator pitches and six-minute deeper conversations. Salesforce-integrated interaction tracking. Embedded resource-sharing pathways for PDFs, video, and rep-to-HCP follow-ups. Built-in field notes for pre-call planning and post-call follow-up.",
-        "Every feature was built to drive a high-value action. For the HCP: awareness of in-office signage, practice education content, and copay and pay information. For the rep: quickly finding the resources to hand a patient, reading an HCP\u2019s interests, tapping a few buttons, and making sure the links to those pieces, videos, and downloads go out after the call. The post-call send is itself a high-value action. On the Salesforce side, the screens and data that drive the conversation were elevated, including new or extended data and additional indication information, with back-end note-taking for the personal details and questions a physician raised, and a custom discussion or slide list built for a specific call.",
-        "Brand teams could still express campaign identity. But inside a governed design system. The result wasn't uniformity. It was structured flexibility.",
-        "The harder work was organizational. Brand managers had to give up some autonomy to gain shared infrastructure. Regulatory teams had to trust pre-approved components. That trust came from concept reviews: the design direction was vetted early with the brand and legal teams, before it was built, as a standard check and balance. Development teams had to commit to the framework instead of building bespoke solutions on every brief. None of that happens because the system is well-designed. It happens because the governance is.",
-      ]}
-      pullQuote={[
-        "Designing for an audience that might have 45 seconds versus six minutes versus sit down for a cup of coffee, 12 minutes, you really have to be agile.",
-        "The consistency made their job easier.",
-        "The field notes feature let them pick up where they left off and know what to send to the office post-call.",
-      ]}
+          <p>
+            <Link
+              href="/engagements#leadership"
+              className="text-link hover:text-link-hover transition-colors"
+            >
+              I helped define and prototype the opportunity during the pitch
+            </Link>
+            , then led product design across a modular, multi-brand system.
+          </p>
+          <p>
+            The solution connected standardized navigation and information
+            architecture with 33 reusable components, flexible presentation
+            flows, Salesforce-integrated field notes, and resource sharing.
+          </p>
+          <p>
+            Early concept reviews with brand and regulatory stakeholders helped
+            establish governance while allowing individual brands to retain
+            their creative identity.
+          </p>
+        </>
+      }
+      // The rep-flow storyboard (the prototype end of the progression) sits
+      // beside the personal note; the finished product leads the page.
+      personal={{
+        placement: "afterContribution",
+        statement: "A good idea has to survive the realities of the workday.",
+        body: [
+          "I joined this engagement during the pitch, helping shape the opportunity and prototype an approach that ultimately helped win the business.",
+          "What I enjoyed was staying with the idea as it became a working system, collaborating with brand managers, designers, developers, and regulatory partners to make sure the experience served both the sales representative and the healthcare professional.",
+          "For me, that connection between the original idea and the final usable product is where design leadership delivers its value.",
+        ],
+        aside: (
+          <div className="relative w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated">
+            <Image
+              src={`${ASSET_BASE}/closer-hero-shipped-product.png`}
+              alt="Wireframe storyboard of the rep's tablet flow in a Veeva presentation: the franchise splash screen, the brand tray, a brand detail page, and the rep swiping slide areas"
+              width={1920}
+              height={1080}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="w-full h-auto block"
+            />
+          </div>
+        ),
+      }}
       firstLook={
         <CaseStudyCarousel
           className="pt-6 md:pt-8 pb-16 md:pb-24"
@@ -238,7 +278,7 @@ export default function Page() {
               tag: "OUTCOME",
               title: "Twelve sales tools. One system. Brands that still feel like themselves.",
               body:
-                "The same wireframe structure rendered as Brand A, as Brand B, as the integrated sales rep CRM. Each brand kept its visual identity. Each rep could move between brands without losing orientation. Sales reps gained navigation memory; brand managers gained speed-to-market; the organization gained a system that would keep working long after the initial rollout.",
+                "The same wireframe structure rendered as Brand A, as Brand B, as the integrated sales rep CRM. Each rep could move between brands without losing orientation. Sales reps gained navigation memory; brand managers gained speed-to-market; the organization gained a system that would keep working long after the initial rollout.",
               media: (
                 <RotatingProductShowcase
                   intervalMs={3150}
@@ -269,16 +309,13 @@ export default function Page() {
           ]}
         />
       }
-      outcomes={[
-        {
-          headline: "12 sales tools consolidated into 33 reusable components",
-          description:
-            "A modular framework that brand teams could compose into custom presentations while maintaining unified navigation and standardized taxonomy.",
-        },
+      // The live results, word for word (Shawn's call, November 30,
+      // 2026): every shorter result in the brief maps onto one of these.
+      outcomeList={[
         {
           headline: "Regulatory review cycles simplified",
           description:
-            "Pre-approved components, and a direction vetted early in concept review, eliminated duplicate review conversations across brands. In that concept review, a few team members and I walked the brand and legal teams through the direction on a video call, with a PowerPoint. Speed-to-market efficiencies improved at the system level, and also at the checkpoints of legal review and product development. That experience is what I bring to every project, and it often adds value across meetings, timelines, deliverables, and now AI.",
+            "Pre-approved components, and a direction vetted early in concept review, eliminated duplicate review conversations across brands. Speed-to-market efficiencies improved at the system level, and also at the checkpoints of legal review and product development.",
         },
         {
           headline: "40% reduction in search time",
@@ -300,12 +337,8 @@ export default function Page() {
           description:
             "Within 12 months of system launch. Reps used the tools because the tools worked the way reps actually work. And the high-value actions the tools were built for, the resource hand-off, the post-call send, the next-call plan, happened more often because the path to each was the same across every brand.",
         },
-        {
-          headline: "Built once. Designed to scale.",
-          description:
-            "Serving the current portfolio and ready for future brand launches without rebuild.",
-        },
       ]}
+      outcomesSummary="The result was not simply a consistent interface. It was a more effective field workflow supported by an adaptable, governed design system."
       bottomImages={[
         {
           src: `${ASSET_BASE}/04-lead-brand-global-experience-340k.png`,
@@ -315,14 +348,6 @@ export default function Page() {
           src: `${ASSET_BASE}/05-psoriasis-pasi-pga-assessment-tools.png`,
           alt: "PASI/PGA psoriasis assessment tools, cross-therapeutic system extension",
         },
-      ]}
-      closerHero={{
-        src: `${ASSET_BASE}/closer-hero-shipped-product.png`,
-        alt: "Final shipped multi-brand sales tool design",
-      }}
-      closer={[
-        "Most enterprise system failures aren't design failures. They're governance failures. The components were never the hard part. The hard part was getting brand teams, regulatory teams, and development teams to agree on the cost of fragmentation and the value of doing the work together.",
-        "The design system was built once. It serves many. That's the difference between design that scales and design that fragments.",
       ]}
       ctaHeadline="Working through similar fragmentation?"
       related={[

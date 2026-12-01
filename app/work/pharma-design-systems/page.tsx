@@ -2,6 +2,7 @@ import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { CaseStudyCarousel } from "@/components/CaseStudyCarousel";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { TiltedPhoneFrame } from "@/components/TiltedPhoneFrame";
+import Image from "next/image";
 import Link from "next/link";
 import { caseStudyGraph, pageMetadata } from "@/lib/seo";
 
@@ -26,7 +27,7 @@ export default function Page() {
       structuredData={caseStudyGraph(META)}
       eyebrow="(Case Study)"
       title="Bringing 70+ pharma brands under one governance model"
-      subtitle="Three design systems for HCP, DTC, and patient audiences, and $3.5M+ in digital transformation investment."
+      subtitle="Three enterprise design systems supporting HCP, DTC, and patient experiences across a regulated pharmaceutical portfolio."
       heroImage="/images/hero/consumer-care-hub-hero-balanced.gif"
       heroImageAlt="Consumer care hub homepage. A new offer to help Americans save."
       metadata={[
@@ -36,32 +37,56 @@ export default function Page() {
         { label: "SCOPE", value: "70+ brands · 3 systems · HCP · DTC · patient" },
       ]}
       challenge={[
-        "A major pharma organization's digital ecosystem had grown organically across 70+ product brands spanning branded HCP sites, branded patient sites, and unbranded therapy education resources. Each team had its own design language, its own information architecture, its own approach to regulatory review. The result wasn't a system. It was 70+ systems pretending to be one.",
-        "The cost was real. Operational inefficiency. Inconsistent patient and HCP experiences. Compliance risk that varied brand by brand. A speed-to-market problem in therapeutic spaces where launch timing matters in millions of dollars. Resource waste across 60+ team members running concurrent projects without shared infrastructure.",
-        "The leadership team needed digital governance that could support a multi-billion dollar therapeutic portfolio without slowing the brand teams down.",
+        "More than 70 brands had evolved with separate information architectures, design patterns, and regulatory workflows. The organization needed a scalable approach to digital governance that improved consistency and delivery efficiency while preserving each brand\u2019s therapeutic and creative requirements.",
       ]}
-      approach={[
+      insight={{
+        variant: "statement",
+        eyebrow: "The defining decision",
+        statement:
+          "Standardize the foundation. Preserve what makes each brand distinct.",
+      }}
+      contribution={
         <>
-          <Link
-            href="/engagements#leadership"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            I led the architecture and governance of three enterprise design
-            systems
-          </Link>
-          , each serving a different audience and use case across the
-          portfolio.
-        </>,
-        "The work happened in three layers. The first was strategic: direct partnership with CTOs and senior business strategists on multi-million dollar digital initiative planning, including ROI documentation that could be reported to the board.",
-        "The second was architectural: defining the modular component logic, taxonomy, and content frameworks that would govern brand work across all 70+ brands. Each brand operates inside its own sandbox, working out particular content needs and creative expression within the governance framework. The system is intentionally restrained. Working with copywriters, medical strategists, and regulatory partners, I helped brand teams build information architecture that served both the system and the scientific story.",
-        "That architecture was measured against the high-value actions each site exists for. Sign-ups, getting HCPs and patients into the CRM stream. Video views and downloads. And a cross-linking strategy that gets an HCP the most relevant content for their current search, surfaces the related content that exists in the same session, gives them a way back to it, and lets them share it with peers or patients.",
-        "The third was operational: a governance training program shared with copy, design, and media partners. The training teaches the correct way to leverage the system, the tolerance to which it can be modified, and best practices for initial setup. The goal isn't compliance enforcement. It's knowledge sharing.",
-        "A specific innovation worth naming: I led the development of distribution channels for the Patient Design System, including a QR-based mobile wallet card for iOS and Android that gives patients fast access to co-pay information and medication support. It was an industry-first in pharma, made possible only because the design system was built to support new patterns instead of resisting them.",
-      ]}
-      pullQuote={[
-        "Knowledge sharing, and helping people alleviate their fears about a new design system.",
-        "Not as a constraint, but as an opportunity to get to market faster and be creative within regulated design constraints.",
-      ]}
+          <p>
+            <Link
+              href="/engagements#leadership"
+              className="text-link hover:text-link-hover transition-colors"
+            >
+              I led design-system architecture and governance across three
+              audience-specific systems
+            </Link>
+            , connecting enterprise strategy with practical execution. That
+            architecture was measured against the high-value actions each site
+            exists for.
+          </p>
+          <p>The work centered on three decisions:</p>
+          <ul className="point-list">
+            <li>
+              <strong className="font-semibold text-text-primary">
+                Shared architecture:
+              </strong>{" "}
+              Establish modular components, content patterns, taxonomy, and
+              information architecture that could scale across brands while
+              supporting their distinct needs.
+            </li>
+            <li>
+              <strong className="font-semibold text-text-primary">
+                Governance and adoption:
+              </strong>{" "}
+              Partner with brand, creative, technology, and medical/regulatory
+              stakeholders to establish standards, training, and clear rules
+              for adapting the systems.
+            </li>
+            <li>
+              <strong className="font-semibold text-text-primary">
+                Patient experience innovation:
+              </strong>{" "}
+              Extend the infrastructure to support QR-based mobile-wallet
+              access to medication savings and patient-support information.
+            </li>
+          </ul>
+        </>
+      }
       firstLookImages={[
         {
           src: "/images/case-studies/01-pharma-design-systems/02-typographic-scale-documentation.png",
@@ -92,7 +117,7 @@ export default function Page() {
               tag: "CONTEXT",
               title: "70+ brands, governed by 3 design systems",
               body:
-                "A multi-billion dollar therapeutic portfolio. 70+ product brands, each with branded HCP sites, branded patient sites, and unbranded therapy education resources. Before the work: each brand grown organically with its own design language, information architecture, and approach to regulatory review. 60+ team members duplicating effort, speed-to-market measured in months when it should have been weeks, compliance risk varying brand by brand. The architectural answer: three design systems serving three audiences, with shared foundations and distinct audience logic.",
+                "A multi-billion dollar therapeutic portfolio. 70+ product brands, each with branded HCP sites, branded patient sites, and unbranded therapy education resources.",
               image:
                 "/images/case-studies/01-pharma-design-systems/carousel-01-pfizer-brand-index.png",
               imageAlt:
@@ -108,7 +133,7 @@ export default function Page() {
               tag: "STRATEGY & LEADERSHIP",
               title: "Three systems, three audiences",
               body:
-                "I led the governance and evolution of three enterprise design systems, serving DTC, HCP-facing, and CRM patient support audiences. Each one shared UX patterns, design principles, and UI foundations, but applied distinct audience logic. The work happened in three layers: strategic partnership with brand managers, CTOs, and senior strategists on multi-million dollar planning with board-level ROI; architectural design of modular components, taxonomy, and content frameworks; and operational design of a governance training program.",
+                "Each one shared UX patterns, design principles, and UI foundations, but applied distinct audience logic.",
               media: (
                 <BrowserFrame
                   src="/videos/carousel-02-patient-site-tour.mp4"
@@ -125,26 +150,10 @@ export default function Page() {
 
             // ─── Slide 3 ────────────────────────────────────────────────
             {
-              tag: "PRACTICE & CRAFT",
-              title: "Foundations designed for restraint",
-              body:
-                "A comprehensive color system with primary, secondary, neutral, accent, utility, background, and tinted variants. Disciplined enough to govern 70+ brands, expressive enough to let each one keep its identity. The system is restrained on purpose. Restraint is what makes it scale.",
-              image:
-                "/images/case-studies/01-pharma-design-systems/carousel-03-color-system.png",
-              imageAlt:
-                "Color system documentation showing primary, secondary, neutral, accent, utility, background, and tinted color tokens",
-              signal:
-                "I am a craft person. I own the foundations and make nuanced decisions with rationale.",
-              anticipate:
-                '"Walk me through your token decisions." → Color hierarchy (primary → utility → tints), neutral scale logic, accessibility tradeoffs across the 7-tier system. Restraint is a design decision, not a missing one.',
-            },
-
-            // ─── Slide 4 ────────────────────────────────────────────────
-            {
               tag: "SYSTEMS THAT EVOLVE",
-              title: "An industry-first, made possible by the system",
+              title: "A system that scales is a system that can evolve",
               body:
-                "A QR-based, FDA-compliant mobile wallet card for iOS and Android, delivering co-pay and patient support information directly to patients' phones. Industry-first in pharma. The pattern wasn't possible until the system was built to support new components instead of resisting them. A system that scales is a system that can evolve.",
+                "A QR-based, FDA-compliant mobile wallet card for iOS and Android, delivering co-pay and patient support information directly to patients' phones. The pattern wasn't possible until the system was built to support new components instead of resisting them.",
               media: (
                 <div className="w-full">
                   {/* Desktop ≥ lg: full-size overlap composition */}
@@ -258,39 +267,46 @@ export default function Page() {
                 '"What was hardest about getting the wallet card approved?" → Regulatory partnership early, not late. Co-designing with medical and legal from sprint one.',
             },
 
-            // ─── Slide 5 ────────────────────────────────────────────────
-            {
-              tag: "TRAINING & ENABLEMENT",
-              title: "Governance through teaching, not enforcement",
-              body:
-                "A 150-page design system handbook shared with copy, design, and media partners. It teaches correct usage, the tolerance to which the system can be modified, and best practices for initial setup. The goal isn't compliance enforcement. It's knowledge sharing. The system has to scale without my team being in the room for every decision. $3.5M+ in documented digital transformation. The program continues to expand under new leadership.",
-              image:
-                "/images/case-studies/01-pharma-design-systems/carousel-05-handbook.png",
-              imageAlt:
-                "Design System handbook with 150 pages teaching contributors how to use and leverage components across brand stories",
-              signal:
-                'This slide lands the JD\'s headline ask. Echo the phrasing: "scale without the central team being in the room for every decision."',
-              anticipate:
-                '"How do you measure system literacy?" → Reduction in central team intervention requests over time. New brand onboarding speed. Variance in component application across teams.',
-            },
           ]}
         />
       }
-      outcomes={[
-        {
-          headline: "$3.5M+ in digital transformation investment",
-          description:
-            "Documented at the executive level across all brands and sites. The 2.0 program continues to expand with elegance, enabled by a flexible system and intentional UX thinking.",
-        },
-        {
-          headline: "Three design systems serving three audiences",
-          description:
-            "One focused on DTC sites, one on HCP-facing unified content and resource repositories, and one focused specifically on unbranded and disease education.",
-        },
+      personal={{
+        statement: "Good governance starts with trust, not rules.",
+        body: [
+          "One of the most rewarding parts of this work was helping creative, technical, brand, and regulatory teams find common ground. I approached governance as an opportunity to share knowledge, address concerns, and give people the confidence to work within a common system.",
+          <>
+            I wanted teams to understand{" "}
+            <span className="font-semibold text-text-primary">why</span> a
+            pattern existed, not simply be told to follow it. The goal was a
+            system people could work with, not one they had to work around.
+          </>,
+        ],
+        aside: (
+          <figure>
+            <div className="relative w-full overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated">
+              <Image
+                src="/images/case-studies/01-pharma-design-systems/carousel-05-handbook.png"
+                alt="Design System handbook with 150 pages teaching contributors how to use and leverage components across brand stories"
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="w-full h-auto block"
+              />
+            </div>
+            <figcaption className="small-text mt-4 text-text-tertiary">
+              A 150-page design system handbook shared with copy, design, and
+              media partners.
+            </figcaption>
+          </figure>
+        ),
+      }}
+      // The live results, word for word (Shawn's call, November 30,
+      // 2026): every shorter result in the brief maps onto one of these.
+      outcomeList={[
         {
           headline: "Industry-first mobile wallet integration",
           description:
-            "QR-based, FDA-compliant patient medication information deployed across iOS and Android for co-pay and patient support access. The patient\u2019s highest-value action, co-pay enrollment and support, one scan away.",
+            "The patient\u2019s highest-value action, co-pay enrollment and support, one scan away.",
         },
         {
           headline: "Accelerated speed-to-market",
@@ -305,7 +321,7 @@ export default function Page() {
         {
           headline: "Scalable infrastructure",
           description:
-            "Built to support future therapeutic area expansion and global market entry. Markets that don't use specific talking points can omit components without breaking the system. Time-to-market improves visibly.",
+            "Built to support future therapeutic area expansion and global market entry. Markets that don't use specific talking points can omit components without breaking the system.",
         },
       ]}
       bottomImages={[
@@ -317,10 +333,6 @@ export default function Page() {
           src: "/images/case-studies/01-pharma-design-systems/bottom-multi-brand-output.jpg",
           alt: "Three branded mobile screens showing patient education video, treatment trial results content, and a companion medication tracking app, distinct brand identity expressed within the shared design system",
         },
-      ]}
-      closer={[
-        "A design system isn't just a few Figma asset libraries. It's organizational design infrastructure. The version that survives, the version brand teams actually use five years later, the one that surfaces insights with every quarterly report, is the one whose governance is as carefully designed as its components.",
-        "This engagement is that work. Less visible than a single product launch. But far more valuable as an enterprise cost-savings lever and GTM accelerator.",
       ]}
       ctaHeadline="Working through something similar?"
       related={[

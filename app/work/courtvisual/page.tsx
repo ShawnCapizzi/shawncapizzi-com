@@ -1,7 +1,8 @@
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { TiltedPhonePair } from "@/components/TiltedPhonePair";
 import { PhoneFan } from "@/components/PhoneFan";
-import Link from "next/link";
+import { CollapsibleSection } from "@/components/CollapsibleSection";
+import Image from "next/image";
 import { caseStudyGraph, pageMetadata } from "@/lib/seo";
 
 const META = {
@@ -26,8 +27,8 @@ export default function Page() {
     <CaseStudyLayout
       structuredData={caseStudyGraph(META)}
       eyebrow="(Case Study)"
-      title="CourtVisual"
-      subtitle="Which game is worth your night? A multi-sport app that scores tonight's games 0 to 10, tuned to you, then shows where to watch and how to get in. Designed, built, and shipped solo, concept to live PWA, with AI as the build partner."
+      title="CourtVisual: Helping sports fans decide which game is worth watching"
+      subtitle="A live, personalized sports discovery product designed, built, and launched independently using AI-assisted development."
       heroImage={`${ASSET_BASE}/02-game-card-score-ring.png`}
       heroImageAlt="CourtVisual home screen: a Knicks game scored 9.3 out of 10, with the team and sport picker"
       heroSlot={
@@ -62,59 +63,107 @@ export default function Page() {
             "Next.js · React · Tailwind · Supabase · Vercel · Claude Code · ChatGPT",
         },
       ]}
+      // The brief's section names fit a self-initiated product better than
+      // the layout's defaults (November 30, 2026).
+      headings={{
+        challenge: "The opportunity",
+        contribution: "What I built",
+        results: "The result",
+      }}
       challenge={[
-        "The idea started at a Mets game. A player was closing in on a record, and I only knew to watch because I was in the building. That became a bigger question: not which games are historic, but which are worth your night.",
-        "Any given night, dozens of games compete for the same few hours, and nothing tells you which is worth it. Schedule in one app, where to watch in another, tickets in a third. Each owns a slice; none answers the question a fan actually has.",
-        "Because the answer is personal: a neutral classic, a bitter rivalry, your team chasing a playoff spot, not the same to any two people. An honest read weighs the stakes and the viewer's taste at once, the connective tissue that turns raw data into a decision. Nobody built it. That gap is the product.",
+        "Sports schedules, broadcasts, and ticket information are scattered across different platforms. Finding a game is easy. Knowing which game is actually worth watching is harder.",
       ]}
-      approach={[
-        "I started with the score. Excitement breaks into factors a fan already feels: stakes, rivalry, the race (how live the standings and matchup are), and matchup history. Every game gets a 0 to 10 score and a verdict that shows its work, so you trust the read, not a bare number.",
-        "Then I fed it from live pipes, not a static list, and made it honest. Live data forced the discipline: fixtures come first, so a match exists whether or not tickets are listed; competitiveness is derived, not asserted; follows surface \u201CMessi's Argentina,\u201D never a promise he'll start. Credibility rests on not overclaiming.",
-        "Then I made it yours. A neutral-fan baseline keeps it fair; from there you tune what counts and follow teams, sports, players, and a city. The same slate reorders for a Knicks die-hard, a neutral, and a Messi-only fan, personalization that changes the ranking, not a filter on top.",
-        "Then I built the experience around the data. One restrained system keeps onboarding, settings, loading, and empty states out of the way so the data-rich card stays the star. That's what I bring to client work: the architecture around the model is the product; the model is just an ingredient.",
-      ]}
-      pullQuote={[
-        "The schedule lives in one app, the broadcast in another, the tickets in a third. None of them tell you whether the game is worth your night.",
-        "The score isn't the hard part. Making it honest, and making it yours, is the hard part.",
-        "I didn't want a database of games. I wanted a living read on what's worth watching, refreshed from the same pipes the big platforms run on.",
-      ]}
-      firstLook={
-        <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12 pt-6 md:pt-8 pb-16 md:pb-24">
-          <p className="eyebrow">The progression · From PRD to shipped</p>
-          <h3 className="section-title max-w-3xl">
-            Proving the idea was the easy part
-          </h3>
-          <div>
-            <PhoneFan
-              phones={[
-                {
-                  src: `${ASSET_BASE}/09-progression-prd.png`,
-                  alt: "v1 from the PRD: a Game Excitement Analyzer with four priority sliders and an uncapped total weight.",
-                  label: "v1 · the PRD",
-                },
-                {
-                  src: `${ASSET_BASE}/10-progression-ranking.png`,
-                  alt: "The middle build: a ranked slate, each game scored with a why-it-scores breakdown.",
-                  label: "v2 · ranked build",
-                },
-                {
-                  src: `${ASSET_BASE}/11-progression-card.png`,
-                  alt: "The shipped card: a Subway Series game scored on Stakes, Rivalry, The race, and Matchup, with a verdict and ticket path.",
-                  label: "v3 · shipped",
-                },
-              ]}
-            />
+      insight={{
+        variant: "visual",
+        eyebrow: "The defining insight",
+        statement:
+          "Fans don’t need another schedule. They need to know which game is worth their night.",
+        media: (
+          <Image
+            src={`${ASSET_BASE}/02-game-card-score-ring.png`}
+            alt="A CourtVisual game card: Knicks vs Spurs scored 9.3 out of 10, with the verdict “Worth the watch. Everything on the line.” and a Hottest Ticket tag"
+            width={574}
+            height={328}
+            sizes="(min-width: 1024px) 574px, 100vw"
+            className="w-full max-w-[574px] h-auto block mx-auto rounded-2xl"
+          />
+        ),
+      }}
+      contribution={
+        <>
+          <p>
+            I designed and developed CourtVisual, a progressive web app that
+            scores games from 0 to 10 using four factors: stakes, rivalry, the
+            race, and matchup.
+          </p>
+          <p>
+            Personalization allows fans to tune rankings around their
+            interests, while each game card combines an explanation of its
+            score with broadcast and ticket information.
+          </p>
+          <p>
+            I defined the product strategy, experience architecture, scoring
+            logic, interaction design, and data relationships, using Claude
+            Code and ChatGPT to accelerate implementation.
+          </p>
+          <p>
+            The application uses Next.js, Supabase, Vercel, and live sports
+            data feeds, with row-level security protecting individual user
+            preferences.
+          </p>
+        </>
+      }
+      // The note runs straight on from What I built, and the PRD-to-shipped
+      // progression follows it at full width (the brief: "place the personal
+      // contribution with the concept-to-production progression").
+      personal={{
+        placement: "afterContribution",
+        statement:
+          "I don’t stop when an idea looks good. I want to know if it actually works.",
+        body: [
+          "CourtVisual started with a question I couldn’t shake after a Mets game. Rather than leave it as an idea, I built a product to explore the answer.",
+          "I worked through the strategy, data, interactions, visual design, and development, using AI as a build partner while making the product decisions myself.",
+          "The most satisfying part wasn’t getting the first version working. It was refining the experience until the information became something a fan could actually use to make a decision.",
+        ],
+      }}
+      processCarousel={
+        <section className="section border-t border-border-subtle">
+          <div className="max-w-content mx-auto px-6 md:px-8 lg:px-12">
+            <p className="eyebrow">The progression · From PRD to shipped</p>
+            <h2 className="section-title max-w-3xl">
+              Proving the idea was the easy part
+            </h2>
+            <div>
+              <PhoneFan
+                phones={[
+                  {
+                    src: `${ASSET_BASE}/09-progression-prd.png`,
+                    alt: "v1 from the PRD: a Game Excitement Analyzer with four priority sliders and an uncapped total weight.",
+                    label: "v1 · the PRD",
+                  },
+                  {
+                    src: `${ASSET_BASE}/10-progression-ranking.png`,
+                    alt: "The middle build: a ranked slate, each game scored with a why-it-scores breakdown.",
+                    label: "v2 · ranked build",
+                  },
+                  {
+                    src: `${ASSET_BASE}/11-progression-card.png`,
+                    alt: "The shipped card: a Subway Series game scored on Stakes, Rivalry, The race, and Matchup, with a verdict and ticket path.",
+                    label: "v3 · shipped",
+                  },
+                ]}
+              />
+            </div>
+            <p className="mt-10 md:mt-14 max-w-3xl body-text text-text-secondary">
+              Left to right is the whole arc. v1 came straight out of a full
+              PRD: raw sliders and an uncapped score past 14. It proved the
+              idea but wasn&apos;t useful. The middle build capped it to a
+              legible 0 to 10 and ranked the slate. The third is where it
+              landed: each card carries the four factors a fan feels, Stakes,
+              Rivalry, the race, and Matchup, with a plain-English read of why.
+            </p>
           </div>
-          <div className="mt-10 md:mt-14 max-w-3xl text-text-secondary prose-block">
-            {[
-              "Left to right is the whole arc. v1 came straight out of a full PRD: raw sliders and an uncapped score past 14. It proved the idea but wasn't useful. The middle build capped it to a legible 0 to 10 and ranked the slate. The third is where it landed: each card carries the four factors a fan feels, Stakes, Rivalry, the race, and Matchup, with a plain-English read of why.",
-              "I built it with Claude Code and ChatGPT as build partners and stayed the orchestrator. I defined the problem and the scoring model, described what I wanted in screenshots, copy, and micro-interaction notes, and directed the tools until the result matched the picture in my head.",
-              "The rest was judgment: capping the score at a legible 0 to 10, naming four factors a fan already feels, trimming anything that did not earn its place, and designing onboarding for someone with zero context. That editing is the product. It comes from years of working with developers, creative directors, and real users.",
-            ].map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-        </div>
+        </section>
       }
       projectShowcases={[
         {
@@ -150,25 +199,56 @@ export default function Page() {
             },
           ],
         },
-        {
-          eyebrow: "Under the hood · The build, not just the screens",
-          title: "I found the pipes, then wired them",
-          description: [
-            "A scoring product is only as trustworthy as its data. I used AI to map which live feeds existed, then architected the data layer myself. Each fan's state, teams, sliders, follows, lives in Supabase behind row-level security, enforced at the database, so a row is readable only by its owner.",
-            "The feeds are keyed server-side and deployed continuously on Vercel. The tools moved fast through the boilerplate; the architecture, what connects to what and what the score may claim, stayed my call. The screens get the attention. This is the part that makes the number mean something.",
-          ],
-          links: [
-            { label: "Open CourtVisual", href: "https://www.courtvisual.com" },
-          ],
-          images: [
-            {
-              src: `${ASSET_BASE}/07-engine-supabase-rls.png`,
-              alt: "Supabase SQL editor: a user_state table with row-level security and an 'own state' policy restricting each row to its owner via auth.uid().",
-            },
-          ],
-        },
       ]}
-      outcomes={[
+      // The build details sit collapsed, as the brief suggests: the scan
+      // stays on the product, and the architecture is one click away.
+      afterShowcases={
+        <CollapsibleSection id="technical-details" heading="Technical details">
+          <h3 className="card-title text-text-primary">
+            I found the pipes, then wired them
+          </h3>
+          <div className="prose-block text-text-secondary">
+            <p>
+              A scoring product is only as trustworthy as its data. I used AI
+              to map which live feeds existed, then architected the data layer
+              myself. Each fan&apos;s state, teams, sliders, follows, lives in
+              Supabase behind row-level security, enforced at the database, so
+              a row is readable only by its owner.
+            </p>
+            <p>
+              The feeds are keyed server-side and deployed continuously on
+              Vercel. The tools moved fast through the boilerplate; the
+              architecture, what connects to what and what the score may
+              claim, stayed my call. The screens get the attention. This is
+              the part that makes the number mean something.
+            </p>
+          </div>
+          <div className="mt-10 md:mt-12 overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated">
+            <Image
+              src={`${ASSET_BASE}/07-engine-supabase-rls.png`}
+              alt="Supabase SQL editor: a user_state table with row-level security and an 'own state' policy restricting each row to its owner via auth.uid()."
+              width={1136}
+              height={710}
+              sizes="(min-width: 1024px) 768px, 100vw"
+              className="w-full h-auto block"
+            />
+          </div>
+          <div className="mt-8">
+            <a
+              href="https://www.courtvisual.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-see btn-sm"
+            >
+              Open CourtVisual
+              <span aria-hidden="true" className="ml-2">
+                →
+              </span>
+            </a>
+          </div>
+        </CollapsibleSection>
+      }
+      outcomeList={[
         {
           headline: "A live, multi-sport excitement engine",
           description:
@@ -200,32 +280,7 @@ export default function Page() {
             "Product design and AI-assisted full-stack build on Next.js, Supabase, and Vercel. Shipped solo in roughly 50 to 60 hours, deployed continuously from v1 to a mature tool.",
         },
       ]}
-      closer={[
-        "The big platforms each own a slice of the fan's night and no reason to connect them. The opportunity was never more data. It was the connective tissue, the honest read that turns data into a decision.",
-        "CourtVisual is one person finding the gap, building the product, wiring the data, and taking it to market, solo. Put that person inside your walls, with your data, your team, and real users in the room. That's what a strategist and designer looks like now: someone who folds AI in for speed and economics without giving up the judgment about what's worth shipping.",
-        <>
-          That&apos;s the proof. That&apos;s what I bring into{" "}
-          <Link
-            href="/engagements"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            client engagements
-          </Link>
-          .
-        </>,
-        <>
-          If you&apos;re a fellow New Yorker and football fan, I&apos;ll save you the time,{" "}
-          <a
-            href="https://courtvisual.com/?team=giants"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link hover:text-link-hover transition-colors"
-          >
-            follow Big Blue now on CourtVisual
-          </a>
-          .
-        </>,
-      ]}
+      outcomesSummary="CourtVisual demonstrates how experienced product judgment and AI-assisted engineering can turn an identified opportunity into working software."
       ctaHeadline="Building a product that turns live data into a decision?"
       related={[
         {
