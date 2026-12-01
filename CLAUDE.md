@@ -716,6 +716,15 @@ The design system §8 anti-patterns are enforced. Most-violated to watch for:
   and the walk-through keeps the two slides only it shows (companion
   screens, research).
 - `outcomesSummary` takes one paragraph or an array of paragraphs.
+- Follow-ups (Shawn's calls, November 30, 2026): the Lab's hero is AI
+  Patient Support's walkthrough in its browser frame (moved out of that
+  product's section so it plays once), and the Lab's card image on /work
+  and in every Related card is the same walkthrough poster; the Custom
+  GPTs no longer represent the Lab anywhere. The Lab's share image keeps
+  its words and swaps the GPT phones for that poster. CourtVisual's
+  insight stands alone (its game card is in the hero), and four repeats
+  were cut there. The sales tools results lead with adoption, 65% to 92%.
+  Bloomberg's method is "contextual inquiry" everywhere it appears.
 
 ## Working principles
 

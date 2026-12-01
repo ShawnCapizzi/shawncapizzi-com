@@ -126,8 +126,31 @@ export default function Page() {
       eyebrow="(Case Study)"
       title="AI-native product design: From idea to working software"
       subtitle="Using AI-assisted research, prototyping, and development to make emerging opportunities tangible, testable, and ready for real-world use."
-      heroImage={`${ASSET_BASE}/01-hero-ai-native-design-lab.png`}
-      heroImageAlt="AI-Native Design Lab, disease-first patient support hero"
+      // The hero is AI Patient Support's walkthrough, the Lab's lead product
+      // (Shawn's call, November 30, 2026: the Custom GPTs it replaced are
+      // old work). The reel left its own section so it plays once.
+      heroImage="/videos/aipatientsupport-walkthrough-poster.jpg"
+      heroImageAlt="AI Patient Support, the live home page with condition search"
+      heroSlot={
+        <figure className="mx-auto max-w-3xl">
+          <BrowserFrame
+            src="/videos/aipatientsupport-walkthrough.mp4"
+            poster="/videos/aipatientsupport-walkthrough-poster.jpg"
+            url="aipatientsupport.com"
+            width={720}
+            fallbackAspect={1400 / 1080}
+            tiltDegrees={0}
+            theme="dark"
+            ariaLabel="AI Patient Support walkthrough: condition search, a drug page with its materials, the FDA source letter, and the paying-for-treatment path"
+            loop
+            autoPlay
+          />
+          <figcaption className="small-text mt-4 text-center text-text-tertiary">
+            A 30-second walkthrough: search by condition, open a drug, read
+            the source document, find the path to paying for treatment.
+          </figcaption>
+        </figure>
+      }
       metadata={[
         { label: "SCOPE", value: "Personal lab + selective client integration" },
         { label: "YEAR", value: "2022 to present" },
@@ -191,26 +214,6 @@ export default function Page() {
           links: [
             { label: "Open aipatientsupport.com", href: "https://aipatientsupport.com" },
           ],
-          customContentBefore: (
-            <figure className="mx-auto max-w-3xl">
-              <BrowserFrame
-                src="/videos/aipatientsupport-walkthrough.mp4"
-                poster="/videos/aipatientsupport-walkthrough-poster.jpg"
-                url="aipatientsupport.com"
-                width={720}
-                fallbackAspect={1400 / 1080}
-                tiltDegrees={0}
-                theme="dark"
-                ariaLabel="AI Patient Support walkthrough: condition search, a drug page with its materials, the FDA source letter, and the paying-for-treatment path"
-                loop
-                autoPlay
-              />
-              <figcaption className="small-text mt-4 text-center text-text-tertiary">
-                A 30-second walkthrough: search by condition, open a drug, read
-                the source document, find the path to paying for treatment.
-              </figcaption>
-            </figure>
-          ),
           images: [
             {
               src: `${ASSET_BASE}/11-aipatientsupport-live-home.png`,

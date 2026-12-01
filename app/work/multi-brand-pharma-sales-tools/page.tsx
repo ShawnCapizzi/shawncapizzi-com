@@ -313,6 +313,11 @@ export default function Page() {
       // 2026): every shorter result in the brief maps onto one of these.
       outcomeList={[
         {
+          headline: "Tool adoption increased from 65% to 92%",
+          description:
+            "Within 12 months of system launch. Reps used the tools because the tools worked the way reps actually work. And the high-value actions the tools were built for, the resource hand-off, the post-call send, the next-call plan, happened more often because the path to each was the same across every brand.",
+        },
+        {
           headline: "Regulatory review cycles simplified",
           description:
             "Pre-approved components, and a direction vetted early in concept review, eliminated duplicate review conversations across brands. Speed-to-market efficiencies improved at the system level, and also at the checkpoints of legal review and product development.",
@@ -331,11 +336,6 @@ export default function Page() {
           headline: "45% reduction in development and maintenance costs",
           description:
             "Through standardization. The system was built once and served many. Brand teams added campaigns without rebuilding infrastructure.",
-        },
-        {
-          headline: "Tool adoption increased from 65% to 92%",
-          description:
-            "Within 12 months of system launch. Reps used the tools because the tools worked the way reps actually work. And the high-value actions the tools were built for, the resource hand-off, the post-call send, the next-call plan, happened more often because the path to each was the same across every brand.",
         },
       ]}
       outcomesSummary="The result was not simply a consistent interface. It was a more effective field workflow supported by an adaptable, governed design system."
@@ -364,7 +364,7 @@ export default function Page() {
           eyebrow: "Bloomberg · Terminal Environment",
           title: "Redesigning CRM workflows inside a terminal-driven enterprise environment",
           description:
-            "Architectural inquiry with three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction.",
+            "Contextual inquiry with three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction.",
           image:
             "/images/case-studies/03-enterprise-financial-services-crm/01-hero-final-person-view-terminal.png",
         },

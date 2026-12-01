@@ -7,7 +7,7 @@ const META = {
   path: "/work/enterprise-financial-services-crm",
   title: "Bloomberg CRM Redesign: $1.5M+ Annual ROI",
   description:
-    "Redesigning rep workflows inside a terminal-driven CRM environment used company-wide. Architectural inquiry across three salesperson types. $1.5M+ in annual ROI.",
+    "Redesigning rep workflows inside a terminal-driven CRM environment used company-wide. Contextual inquiry across three salesperson types. $1.5M+ in annual ROI.",
   image: {
     url: "/images/og/enterprise-financial-services-crm.jpg",
     width: 1200,

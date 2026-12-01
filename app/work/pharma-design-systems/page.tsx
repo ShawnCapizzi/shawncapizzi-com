@@ -353,7 +353,7 @@ export default function Page() {
           description:
             "A working AI-native product design practice. UXR tools, prototype agents, healthcare-first applications.",
           image:
-            "/images/case-studies/05-ai-native-product-design-lab/01-hero-ai-native-design-lab.png",
+            "/videos/aipatientsupport-walkthrough-poster.jpg",
         },
       ]}
     />

@@ -26,7 +26,7 @@ const CASE_STUDIES = [
     eyebrow: "Bloomberg · Financial services · Enterprise CRM",
     title: "Redesigning a terminal-based CRM to return $1.5M+ annually",
     description:
-      "$1.5M+ in annual ROI. Architectural inquiry across three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction across the rep experience.",
+      "$1.5M+ in annual ROI. Contextual inquiry across three rep types. Faster scanability, quicker decisions, measurable time-in-task reduction across the rep experience.",
     image:
       "/images/case-studies/03-enterprise-financial-services-crm/01-hero-final-person-view-terminal.png",
   },
@@ -65,7 +65,7 @@ const CASE_STUDIES = [
     description:
       "Working products and prototypes that let me test assumptions and make blue sky, emerging ideas something teams can see. The learning feeds straight back into my client work.",
     image:
-      "/images/case-studies/05-ai-native-product-design-lab/01-hero-ai-native-design-lab.png",
+      "/videos/aipatientsupport-walkthrough-poster.jpg",
   },
 ];
 

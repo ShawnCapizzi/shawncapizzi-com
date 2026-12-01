@@ -73,21 +73,13 @@ export default function Page() {
       challenge={[
         "Sports schedules, broadcasts, and ticket information are scattered across different platforms. Finding a game is easy. Knowing which game is actually worth watching is harder.",
       ]}
+      // The line stands alone: the 9.3 game card it was paired with already
+      // shows in the hero's right phone (Shawn's call, November 30, 2026).
       insight={{
-        variant: "visual",
+        variant: "statement",
         eyebrow: "The defining insight",
         statement:
           "Fans don’t need another schedule. They need to know which game is worth their night.",
-        media: (
-          <Image
-            src={`${ASSET_BASE}/02-game-card-score-ring.png`}
-            alt="A CourtVisual game card: Knicks vs Spurs scored 9.3 out of 10, with the verdict “Worth the watch. Everything on the line.” and a Hottest Ticket tag"
-            width={574}
-            height={328}
-            sizes="(min-width: 1024px) 574px, 100vw"
-            className="w-full max-w-[574px] h-auto block mx-auto rounded-2xl"
-          />
-        ),
       }}
       contribution={
         <>
@@ -159,8 +151,8 @@ export default function Page() {
               PRD: raw sliders and an uncapped score past 14. It proved the
               idea but wasn&apos;t useful. The middle build capped it to a
               legible 0 to 10 and ranked the slate. The third is where it
-              landed: each card carries the four factors a fan feels, Stakes,
-              Rivalry, the race, and Matchup, with a plain-English read of why.
+              landed: each card carries the four factors a fan feels, with a
+              plain-English read of why.
             </p>
           </div>
         </section>
@@ -171,7 +163,6 @@ export default function Page() {
           title: "Scored from live pipes, and find, watch, buy on one card",
           description: [
             "The slate is built from real-time feeds, not a database I keep by hand. Fixtures, scores, standings, projected competitiveness, where to watch, and the ticket path all flow in live, and the score re-reads as the night develops.",
-            "That's the market position: one card tells you a game is worth watching, where to watch it, and how to get in, the jobs a fan splits across a handful of apps, collapsed into one decision.",
           ],
           links: [
             { label: "See the live app", href: "https://www.courtvisual.com" },
@@ -265,11 +256,6 @@ export default function Page() {
             "The excitement read, where to watch, and the ticket path on one card, a journey split across separate apps today.",
         },
         {
-          headline: "Shipped for a live moment, the 2026 World Cup",
-          description:
-            "A fixtures-first tournament feed with per-team federation crests and luminance-safe color, plus honest, team-level player follows.",
-        },
-        {
           headline: "A design system that scales calm",
           description:
             "One restrained system across onboarding, settings, loading, and empty states, so the data-rich card stays the star.",
@@ -277,7 +263,7 @@ export default function Page() {
         {
           headline: "Concept to live PWA in 50 to 60 hours",
           description:
-            "Product design and AI-assisted full-stack build on Next.js, Supabase, and Vercel. Shipped solo in roughly 50 to 60 hours, deployed continuously from v1 to a mature tool.",
+            "Shipped solo in roughly 50 to 60 hours, deployed continuously from v1 to a mature tool.",
         },
       ]}
       outcomesSummary="CourtVisual demonstrates how experienced product judgment and AI-assisted engineering can turn an identified opportunity into working software."
@@ -290,7 +276,7 @@ export default function Page() {
           description:
             "A working AI-native product design practice. UXR tools, prototype agents, healthcare-first applications.",
           image:
-            "/images/case-studies/05-ai-native-product-design-lab/01-hero-ai-native-design-lab.png",
+            "/videos/aipatientsupport-walkthrough-poster.jpg",
         },
         {
           slug: "pharma-design-systems",
